@@ -3,9 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VEGANIT | Plant Based Store</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f5f8ef;color:#183c25}
@@ -15,16 +14,16 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-w
 button{border:0;border-radius:9px;padding:11px 14px;background:#258b43;color:white;font-weight:bold;cursor:pointer;margin:3px}
 .search{width:100%;padding:14px;margin-top:13px;border:0;border-radius:10px;font-size:16px}
 .hero{margin:16px;padding:30px 20px;background:#dff0c9;border-radius:16px}
-.hero h1{font-size:32px;margin-bottom:12px}
-.hero p{margin-bottom:18px}
+.hero h1{font-size:30px;margin-bottom:12px}
+.hero p{margin-bottom:15px}
 h2{padding:18px 16px 10px}
-.categories{display:flex;gap:9px;overflow-x:auto;padding:10px 15px}
-.categories button{white-space:nowrap;background:#e1efda;color:#174d2d}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
+.categories button{min-height:65px;background:#e1efda;color:#174d2d;font-size:14px}
 .categories button.active{background:#258b43;color:white}
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
 .card{background:white;border-radius:13px;padding:12px;box-shadow:0 2px 8px #0001}
-.card img{width:100%;height:125px;object-fit:contain}
-.placeholder{height:125px;display:flex;align-items:center;justify-content:center;background:#edf5e8;border-radius:9px;font-size:48px}
+.card img{width:100%;height:130px;object-fit:contain}
+.placeholder{height:130px;display:flex;align-items:center;justify-content:center;background:#edf5e8;border-radius:9px;font-size:45px}
 .card h3{font-size:15px;margin:8px 0}
 .card p{font-weight:bold;margin:8px 0}
 .card button{width:100%}
@@ -40,11 +39,11 @@ footer{text-align:center;background:#174d2d;color:white;padding:22px;margin-top:
 .gray{background:#777}
 .small{font-size:12px;color:#666}
 @media(min-width:700px){
+.categories{grid-template-columns:repeat(4,1fr)}
 .products{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -67,7 +66,7 @@ footer{text-align:center;background:#174d2d;color:white;padding:22px;margin-top:
 <h2>Shop by Category 🌿</h2>
 <div class="categories" id="categories"></div>
 
-<h2 id="shop">Our Products 🥬</h2>
+<h2 id="shop">Our Products</h2>
 <div class="products" id="products"></div>
 
 <section id="cart">
@@ -79,13 +78,12 @@ footer{text-align:center;background:#174d2d;color:white;padding:22px;margin-top:
 </section>
 
 <section id="checkout">
-<h2>Delivery Details</h2>
-<p class="small">Demo checkout only. Do not enter real personal or payment information.</p>
+<h2>Demo Delivery Details</h2>
+<p class="small">School project only. Use sample details, not real personal information.</p>
 <form onsubmit="placeOrder(event)">
 <input id="name" placeholder="Demo Customer Name" required>
-<input id="phone" placeholder="Demo Mobile Number" type="tel" required>
-<input id="email" placeholder="Email Address" type="email">
-<textarea id="address" placeholder="Demo Delivery Address" required></textarea>
+<input id="phone" placeholder="Demo Phone Number" required>
+<textarea id="address" placeholder="Demo Address" required></textarea>
 <button type="submit">PLACE DEMO ORDER</button>
 </form>
 </section>
@@ -105,13 +103,8 @@ footer{text-align:center;background:#174d2d;color:white;padding:22px;margin-top:
 <form onsubmit="addProduct(event)">
 <input id="pname" placeholder="Product Name" required>
 <input id="pprice" type="number" min="1" placeholder="Price in ₹" required>
-
-<label>Choose Category</label>
-<select id="pcat" required>
-<option value="">Select Category</option>
-</select>
-
-<input id="pimg" type="url" placeholder="Product Image URL (optional)">
+<select id="pcat" required></select>
+<input id="pimg" type="url" placeholder="Direct Image URL (optional)">
 <button type="submit">ADD PRODUCT</button>
 </form>
 </div>
@@ -136,8 +129,7 @@ footer{text-align:center;background:#174d2d;color:white;padding:22px;margin-top:
 </footer>
 
 <script>
-
-const categoryList=[
+const categories=[
 "Tofu",
 "Almond Milk",
 "Soya Milk",
@@ -172,81 +164,83 @@ const defaultProducts=[
 {id:15,name:"Almond Milk Protein",price:220,cat:"Almond Milk",img:""}
 ];
 
-// New storage key prevents old fruit catalogue from loading.
-let products=JSON.parse(localStorage.getItem("veganitProductsV2")||"null")||defaultProducts;
+// Separate storage for this updated catalogue.
+let products=JSON.parse(localStorage.getItem("veganitProductsV3")||"null")||defaultProducts;
 let cart={};
-let category="All";
+let selectedCategory="All";
 
 function saveProducts(){
-localStorage.setItem("veganitProductsV2",JSON.stringify(products));
+localStorage.setItem("veganitProductsV3",JSON.stringify(products));
 }
 
 function getOrders(){
-return JSON.parse(localStorage.getItem("veganitOrders")||"[]");
+return JSON.parse(localStorage.getItem("veganitOrdersV3")||"[]");
 }
 
 function setupCategories(){
 document.getElementById("categories").innerHTML=
-["All",...categoryList].map(c=>
-`<button class="${category===c?'active':''}" onclick="filter('${c}')">${c}</button>`
+["All",...categories].map(c=>
+`<button class="${selectedCategory===c?'active':''}" onclick="filterCategory('${c}')">${c}</button>`
 ).join("");
 
 document.getElementById("pcat").innerHTML=
-'<option value="">Select Category</option>'+
-categoryList.map(c=>`<option value="${c}">${c}</option>`).join("");
+'<option value="">Select Product Category</option>'+
+categories.map(c=>`<option value="${c}">${c}</option>`).join("");
 }
 
 function render(){
 let q=document.getElementById("search").value.toLowerCase();
 
-document.getElementById("products").innerHTML=products
-.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes(q))
-.map(p=>`
+let filtered=products.filter(p=>
+(selectedCategory==="All"||p.cat===selectedCategory)&&
+p.name.toLowerCase().includes(q)
+);
+
+document.getElementById("products").innerHTML=filtered.map(p=>`
 <div class="card">
 ${p.img?
 `<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">`:
 `<div class="placeholder">🌿</div>`}
 <h3>${p.name}</h3>
 <p>₹${p.price}</p>
-<button onclick="add(${p.id})">ADD TO CART +</button>
-</div>`).join("")||"No products found.";
+<button onclick="addToCart(${p.id})">ADD TO CART +</button>
+</div>`).join("")||"No products in this category yet.";
 
 setupCategories();
 }
 
-function filter(c){
-category=c;
+function filterCategory(c){
+selectedCategory=c;
 render();
+document.getElementById("shop").scrollIntoView({behavior:"smooth"});
 }
 
-function add(id){
+function addToCart(id){
 cart[id]=(cart[id]||0)+1;
-update();
+updateCart();
 }
 
-function change(id,n){
+function changeQty(id,n){
 cart[id]+=n;
 if(cart[id]<=0)delete cart[id];
-update();
+updateCart();
 }
 
-function update(){
-let count=Object.values(cart).reduce((a,b)=>a+b,0);
-document.getElementById("count").innerText=count;
+function updateCart(){
+document.getElementById("count").innerText=
+Object.values(cart).reduce((a,b)=>a+b,0);
 
 let total=0;
-
 document.getElementById("cartitems").innerHTML=
 Object.keys(cart).map(id=>{
 let p=products.find(x=>x.id==id);
 if(!p)return "";
 let qty=cart[id];
 total+=p.price*qty;
-
 return `<div class="cartitem">
 ${p.name} - ₹${p.price} × ${qty}
-<button onclick="change(${id},-1)">−</button>
-<button onclick="change(${id},1)">+</button>
+<button onclick="changeQty(${id},-1)">−</button>
+<button onclick="changeQty(${id},1)">+</button>
 </div>`;
 }).join("")||"Your cart is empty.";
 
@@ -254,15 +248,15 @@ document.getElementById("total").innerText="Total: ₹"+total;
 }
 
 function hideSections(){
-["cart","checkout","admin"].forEach(x=>{
-document.getElementById(x).style.display="none";
+["cart","checkout","admin"].forEach(id=>{
+document.getElementById(id).style.display="none";
 });
 }
 
 function showCart(){
 hideSections();
 document.getElementById("cart").style.display="block";
-update();
+updateCart();
 document.getElementById("cart").scrollIntoView();
 }
 
@@ -278,10 +272,9 @@ document.getElementById("checkout").scrollIntoView();
 
 function placeOrder(e){
 e.preventDefault();
-
 let items=Object.keys(cart).map(id=>{
 let p=products.find(x=>x.id==id);
-return {name:p.name,price:p.price,qty:cart[id]};
+return p?{name:p.name,price:p.price,qty:cart[id]}:null;
 }).filter(Boolean);
 
 let total=items.reduce((s,p)=>s+p.price*p.qty,0);
@@ -290,20 +283,17 @@ let order={
 id:Date.now(),
 name:document.getElementById("name").value,
 phone:document.getElementById("phone").value,
-email:document.getElementById("email").value,
 address:document.getElementById("address").value,
-items:items,
-total:total,
-status:"Pending"
+items,total,status:"Pending"
 };
 
 let orders=getOrders();
 orders.push(order);
-localStorage.setItem("veganitOrders",JSON.stringify(orders));
+localStorage.setItem("veganitOrdersV3",JSON.stringify(orders));
 
-alert("Demo order placed successfully!");
+alert("Demo order placed!");
 cart={};
-update();
+updateCart();
 e.target.reset();
 hideSections();
 render();
@@ -320,12 +310,41 @@ cat:document.getElementById("pcat").value,
 img:document.getElementById("pimg").value.trim()
 };
 
+if(!categories.includes(p.cat)||!p.name||p.price<=0){
+alert("Enter valid product details.");
+return;
+}
+
 products.push(p);
 saveProducts();
 e.target.reset();
 render();
 showAdmin();
 alert("Product added successfully!");
+}
+
+function editProduct(id){
+let p=products.find(x=>x.id===id);
+if(!p)return;
+
+let name=prompt("Product name:",p.name);
+if(name===null)return;
+let price=prompt("Product price:",p.price);
+if(price===null)return;
+let cat=prompt("Enter exact category:\n"+categories.join(", "),p.cat);
+if(cat===null)return;
+
+if(!name.trim()||Number(price)<=0||!categories.includes(cat)){
+alert("Invalid details or category.");
+return;
+}
+
+p.name=name.trim();
+p.price=Number(price);
+p.cat=cat;
+saveProducts();
+render();
+showAdmin();
 }
 
 function deleteProduct(id){
@@ -336,38 +355,12 @@ render();
 showAdmin();
 }
 
-function editProduct(id){
-let p=products.find(x=>x.id===id);
-if(!p)return;
-
-let name=prompt("Enter product name:",p.name);
-if(name===null)return;
-
-let price=prompt("Enter new price:",p.price);
-if(price===null)return;
-
-let newCat=prompt("Enter category exactly as shown:\n"+categoryList.join(", "),p.cat);
-if(newCat===null)return;
-
-if(!name.trim()||!Number.isFinite(Number(price))||Number(price)<=0||!categoryList.includes(newCat)){
-alert("Please enter a valid name, price and category.");
-return;
-}
-
-p.name=name.trim();
-p.price=Number(price);
-p.cat=newCat;
-saveProducts();
-render();
-showAdmin();
-}
-
 function updateStatus(id,status){
 let orders=getOrders();
-let o=orders.find(x=>x.id===id);
-if(!o)return;
-o.status=status;
-localStorage.setItem("veganitOrders",JSON.stringify(orders));
+let order=orders.find(o=>o.id===id);
+if(!order)return;
+order.status=status;
+localStorage.setItem("veganitOrdersV3",JSON.stringify(orders));
 showAdmin();
 }
 
@@ -397,11 +390,11 @@ products.map(p=>`
 document.getElementById("orders").innerHTML=
 orders.slice().reverse().map(o=>`
 <div class="order">
-<h3>Order #${o.id}</h3>
-<p><b>Customer:</b> ${o.name}</p>
-<p><b>Items:</b> ${o.items.map(i=>i.name+" × "+i.qty).join(", ")}</p>
-<p><b>Total:</b> ₹${o.total}</p>
-<p><b>Status:</b> ${o.status}</p>
+<h3>Demo Order #${o.id}</h3>
+<p>Customer: ${o.name}</p>
+<p>Items: ${o.items.map(i=>i.name+" × "+i.qty).join(", ")}</p>
+<p>Total: ₹${o.total}</p>
+<p>Status: ${o.status}</p>
 <select onchange="updateStatus(${o.id},this.value)">
 ${["Pending","Processing","Shipped","Delivered","Cancelled"].map(s=>
 `<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`
@@ -415,8 +408,7 @@ document.getElementById("admin").scrollIntoView();
 saveProducts();
 setupCategories();
 render();
-update();
-
+updateCart();
 </script>
 </body>
 </html>
