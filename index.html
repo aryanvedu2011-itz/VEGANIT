@@ -952,4 +952,154 @@ orders.slice().reverse().map(o=>`
 <h3>Demo Order #${o.id}</h3>
 <p>Customer: ${o.name}</p>
 <p>Items: ${o.items.map(i=>i.name+" × "+i.qty).join(", ")}</p>
-<p>To
+<p>Total: ₹${o.total}</p>
+<p>Phone: ${o.phone}</p>
+<p>Address: ${o.address}</p>
+<p>Status: <b>${o.status}</b></p>
+
+<select onchange="updateStatus(${o.id},this.value)">
+<option value="Pending" ${o.status==="Pending"?"selected":""}>Pending</option>
+<option value="Delivered" ${o.status==="Delivered"?"selected":""}>Delivered</option>
+<option value="Cancelled" ${o.status==="Cancelled"?"selected":""}>Cancelled</option>
+</select>
+</div>
+`).join("")||"No orders yet.";
+
+admin.scrollIntoView({behavior:"smooth"});
+}
+
+/* UPDATE ORDER STATUS */
+
+function updateStatus(id,status){
+let orders=getOrders();
+let order=orders.find(o=>String(o.id)===String(id));
+
+if(!order)return;
+
+order.status=status;
+localStorage.setItem("veganitOrdersV4",JSON.stringify(orders));
+
+showAdmin();
+}
+
+/* BACKUP AND RESTORE */
+
+const BACKUP_KEYS=[
+"veganitProductsV3",
+"veganitProductsV4",
+"veganitOrdersV3",
+"veganitOrdersV4"
+];
+
+function downloadBackup(){
+let storage={};
+
+BACKUP_KEYS.forEach(key=>{
+let value=localStorage.getItem(key);
+if(value!==null)storage[key]=value;
+});
+
+let backup={
+app:"VEGANIT",
+version:1,
+createdAt:new Date().toISOString(),
+storage:storage
+};
+
+let blob=new Blob(
+[JSON.stringify(backup,null,2)],
+{type:"application/json"}
+);
+
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+
+a.href=url;
+a.download="VEGANIT-Backup.json";
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+URL.revokeObjectURL(url);
+}
+
+function restoreBackup(event){
+let file=event.target.files[0];
+if(!file)return;
+
+let reader=new FileReader();
+
+reader.onload=function(){
+try{
+let backup=JSON.parse(reader.result);
+
+if(
+backup.app!=="VEGANIT"||
+!backup.storage||
+typeof backup.storage!=="object"
+){
+throw new Error("Invalid VEGANIT backup file.");
+}
+
+for(let key of BACKUP_KEYS){
+if(backup.storage[key]!==undefined){
+let parsed=JSON.parse(backup.storage[key]);
+
+if(!Array.isArray(parsed)){
+throw new Error("Invalid backup data.");
+}
+}
+}
+
+if(!confirm("Restore this backup? Your currently saved VEGANIT data will be replaced.")){
+event.target.value="";
+return;
+}
+
+let previous={};
+
+BACKUP_KEYS.forEach(key=>{
+previous[key]=localStorage.getItem(key);
+});
+
+try{
+BACKUP_KEYS.forEach(key=>{
+if(backup.storage[key]!==undefined){
+localStorage.setItem(key,backup.storage[key]);
+}else{
+localStorage.removeItem(key);
+}
+});
+}catch(error){
+BACKUP_KEYS.forEach(key=>{
+if(previous[key]===null){
+localStorage.removeItem(key);
+}else{
+localStorage.setItem(key,previous[key]);
+}
+});
+throw error;
+}
+
+alert("VEGANIT backup restored successfully!");
+location.reload();
+
+}catch(error){
+alert("Could not restore backup. Please choose a valid VEGANIT backup file.");
+event.target.value="";
+}
+};
+
+reader.readAsText(file);
+}
+
+/* START VEGANIT */
+
+saveProducts();
+setupCategories();
+render();
+updateCart();
+
+</script>
+</body>
+</html>
