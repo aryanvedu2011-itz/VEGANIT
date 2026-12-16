@@ -13,22 +13,13 @@ html{scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:#f4f8ef;color:#243b28}
 button,input,select{font:inherit}
 button{cursor:pointer;border:0}
-header{
-position:sticky;top:0;z-index:100;background:#174b2a;color:white;
-padding:14px 5%;display:flex;justify-content:space-between;align-items:center;
-box-shadow:0 4px 18px #0002
-}
+header{position:sticky;top:0;z-index:100;background:#174b2a;color:white;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 18px #0002}
 .logo{font-size:27px;font-weight:900;letter-spacing:2px;cursor:pointer}
 .logo span{color:#a9ed78}
 .btn{padding:11px 17px;border-radius:25px;background:#b4ed83;color:#174b2a;font-weight:bold}
 .btn.dark{background:#174b2a;color:white}
 .btn:hover{transform:scale(1.04)}
-.hero{
-min-height:350px;padding:65px 7%;display:flex;align-items:center;color:white;
-background:linear-gradient(110deg,#174b2aee,#2d7439bb),
-url("https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1600");
-background-position:center;background-size:cover
-}
+.hero{min-height:350px;padding:65px 7%;display:flex;align-items:center;color:white;background:linear-gradient(110deg,#174b2aee,#2d7439bb),url("https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1600");background-position:center;background-size:cover}
 .hero-content{max-width:620px;animation:heroIn 1s}
 .hero h1{font-size:clamp(40px,7vw,68px);margin-bottom:15px}
 .hero p{font-size:18px;line-height:1.6;margin-bottom:23px}
@@ -44,8 +35,8 @@ background-position:center;background-size:cover
 .category h3{font-size:13px;padding:12px 5px}
 .category.active{outline:3px solid #69a747}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:18px}
-.product{background:white;border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #0001;transition:.3s}
-.product:hover{transform:translateY(-6px);box-shadow:0 12px 25px #0002}
+.product{background:white;border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #0001;transition:.3s;animation:fadeUp .5s}
+.product:hover{transform:translateY(-6px)}
 .product img{width:100%;height:165px;object-fit:cover;background:#e7eee1}
 .product-info{padding:14px}
 .product h3{font-size:16px;margin-bottom:7px}
@@ -66,17 +57,13 @@ footer{background:#174b2a;color:white;padding:35px 5%;text-align:center;line-hei
 .total{font-size:21px;font-weight:bold;margin:18px 0}
 .admin-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
 .admin-tabs button{padding:9px 13px;border-radius:20px;background:#e5f1df}
-.admin-tabs button.active{background:#174b2a;color:white}
 .admin-row{flex-wrap:wrap}
-.admin-row img{flex-shrink:0}
 .empty{text-align:center;padding:20px;color:#63775d}
 @keyframes heroIn{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
 @keyframes panelIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes float{50%{transform:translateY(-8px)}}
 @keyframes pulse{50%{transform:scale(1.04)}}
-@keyframes bounce{50%{transform:translateY(-8px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:600px){
 header{padding:12px 4%}
 .logo{font-size:21px}
@@ -93,7 +80,7 @@ header{padding:12px 4%}
 .category h3{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
-*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+*,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -147,7 +134,7 @@ header{padding:12px 4%}
 <div class="overlay" id="adminOverlay">
 <div class="panel">
 <button class="close" onclick="closeAdmin()">✕</button>
-<h2>🔐 VEGANIT Admin Login</h2>
+<h2>🔐 VEGANIT Admin</h2>
 <div id="adminContent"></div>
 </div>
 </div>
@@ -172,32 +159,15 @@ const categoriesData=[
 {name:"Cashew Milk",image:"https://images.unsplash.com/photo-1600788886242-5c96aabe3757?w=500",items:["Original Cashew Milk","Unsweetened Cashew Milk","Vanilla Cashew Milk"]}
 ];
 
-const imageUrls=[
-"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700",
-"https://images.unsplash.com/photo-1600788886242-5c96aabe3757?w=700",
-"https://images.unsplash.com/photo-1563636619-e9143da7973b?w=700",
-"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=700",
-"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=700",
-"https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=700",
-"https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=700",
-"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700",
-"https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?w=700",
-"https://images.unsplash.com/photo-1529042410759-befb1204b468?w=700",
-"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700",
-"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=700",
-"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=700",
-"https://images.unsplash.com/photo-1600788886242-5c96aabe3757?w=700"
-];
-
 let defaultProducts=[];
 categoriesData.forEach((cat,index)=>{
 cat.items.forEach((name,i)=>{
 defaultProducts.push({
 id:"p"+index+"_"+i,
-name,
+name:name,
 category:cat.name,
 price:index===11?499:(index===10?199:99+i*20),
-image:imageUrls[index],
+image:cat.image,
 description:"A delicious plant-based choice from VEGANIT."
 });
 });
@@ -238,8 +208,7 @@ if(!localStorage.getItem("veganitOrdersV4"))saveOrders();
 (function(){
 let css="";
 for(let i=1;i<=100;i++){
-let a=(i%9)-4;
-let b=(i%7)-3;
+let a=(i%9)-4,b=(i%7)-3;
 let s=1+(i%5)*.008;
 let r=(i%2?1:-1)*(i%4);
 css+=`@keyframes vegan${i}{
@@ -277,6 +246,7 @@ el.style.animationIterationCount="infinite";
 function renderCategories(){
 const box=document.getElementById("categories");
 box.innerHTML="";
+
 const all=document.createElement("div");
 all.className="category "+(activeCategory==="All"?"active":"");
 all.innerHTML='<img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500"><h3>All Products</h3>';
@@ -303,15 +273,18 @@ renderProducts();
 function renderProducts(){
 const box=document.getElementById("products");
 const search=document.getElementById("search").value.toLowerCase();
+
 const filtered=products.filter(p=>
 (activeCategory==="All"||p.category===activeCategory)&&
 (p.name.toLowerCase().includes(search)||p.category.toLowerCase().includes(search))
 );
+
 box.innerHTML="";
 if(!filtered.length){
 box.innerHTML='<p class="empty">No products found.</p>';
 return;
 }
+
 filtered.forEach(p=>{
 const el=document.createElement("div");
 el.className="product";
@@ -346,7 +319,9 @@ function openCart(){
 renderCart();
 document.getElementById("cartOverlay").classList.add("show");
 }
-function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+function closeCart(){
+document.getElementById("cartOverlay").classList.remove("show");
+}
 
 function changeQty(id,change){
 const item=cart.find(x=>x.id===id);
@@ -361,6 +336,7 @@ function renderCart(){
 const box=document.getElementById("cartItems");
 box.innerHTML="";
 if(!cart.length)box.innerHTML='<p class="empty">Your cart is empty. Start shopping! 🌱</p>';
+
 cart.forEach(p=>{
 box.innerHTML+=`
 <div class="cart-row">
@@ -372,6 +348,7 @@ box.innerHTML+=`
 </div>
 </div>`;
 });
+
 const total=cart.reduce((n,p)=>n+(Number(p.price)||0)*p.qty,0);
 document.getElementById("cartTotal").textContent="Total: ₹"+total;
 }
@@ -380,6 +357,7 @@ function checkout(){
 if(!cart.length){alert("Your cart is empty.");return;}
 const name=prompt("Enter a sample customer name:");
 if(!name)return;
+
 const total=cart.reduce((n,p)=>n+(Number(p.price)||0)*p.qty,0);
 orders.unshift({
 id:"VG"+Date.now(),
@@ -396,7 +374,7 @@ closeCart();
 alert("Your order has been placed successfully!");
 }
 
-/* Five taps on the VEGANIT logo */
+/* Five taps on logo */
 let logoTaps=0;
 let logoTapTimer;
 document.getElementById("logo").addEventListener("click",()=>{
@@ -410,24 +388,21 @@ logoTapTimer=setTimeout(()=>logoTaps=0,2500);
 });
 
 function adminLogin(){
-if(isAdmin){
-openAdmin();
-return;
-}
+if(isAdmin){openAdmin();return;}
 const password=prompt("Enter VEGANIT Admin Password:");
 if(password===null)return;
+
 if(password===ADMIN_PASSWORD){
 isAdmin=true;
 sessionStorage.setItem("veganitAdminAuth","yes");
 openAdmin();
-}else{
-alert("Incorrect password!");
-}
+}else alert("Incorrect password!");
 }
 
 function closeAdmin(){
 document.getElementById("adminOverlay").classList.remove("show");
 }
+
 function openAdmin(){
 if(!isAdmin)return;
 document.getElementById("adminOverlay").classList.add("show");
@@ -437,6 +412,7 @@ renderAdmin("dashboard");
 function renderAdmin(tab){
 if(!isAdmin)return;
 const box=document.getElementById("adminContent");
+
 let html=`
 <div class="admin-tabs">
 <button onclick="renderAdmin('dashboard')">Dashboard</button>
@@ -458,13 +434,14 @@ if(tab==="products"){
 html+=`
 <h3>Add New Product</h3>
 <input id="newName" placeholder="Product name">
-<select id="newCategory">${categoriesData.map(c=>`<option>${safe(c.name)}</option>`).join("")}</select>
+<select id="newCategory">${categoriesData.map(c=>`<option value="${safe(c.name)}">${safe(c.name)}</option>`).join("")}</select>
 <input id="newPrice" type="number" min="1" placeholder="Price in ₹">
-<input id="newImage" placeholder="Direct image URL (JPG, PNG, WebP)">
+<input id="newImage" placeholder="Direct image URL">
 <input id="newDescription" placeholder="Product description">
 <button class="btn dark" onclick="addProduct()">Add Product</button>
 <hr style="margin:20px 0">
 <h3>Existing Products (${products.length})</h3>`;
+
 products.forEach(p=>{
 html+=`
 <div class="admin-row">
@@ -479,6 +456,7 @@ html+=`
 if(tab==="orders"){
 html+="<h3>Customer Orders</h3>";
 if(!orders.length)html+='<p class="empty">No orders yet.</p>';
+
 orders.forEach(o=>{
 html+=`
 <div class="order-row">
@@ -518,18 +496,15 @@ closeAdmin();
 alert("You have logged out.");
 }
 
+function addProduct(){
+const name=document.getElementById("newName").value.trim();
 const category=document.getElementById("newCategory").value;
 const price=Number(document.getElementById("newPrice").value);
 const image=document.getElementById("newImage").value.trim();
 const description=document.getElementById("newDescription").value.trim();
 
-if(!name||price<=0||!image){
-alert("Enter product name, valid price and image URL.");
-return;
-}
-
-if(!safeImage(image)){
-alert("Enter a valid image URL.");
+if(!name||price<=0||!safeImage(image)){
+alert("Enter valid product details and image URL.");
 return;
 }
 
@@ -564,7 +539,7 @@ if(category===null)return;
 p.name=name.trim()||p.name;
 p.price=Number(price)||p.price;
 p.image=safeImage(image)||p.image;
-p.category=category.trim()||p.category;
+if(categoriesData.some(c=>c.name===category.trim()))p.category=category.trim();
 
 saveProducts();
 renderProducts();
@@ -623,9 +598,11 @@ alert("Invalid backup file.");
 reader.readAsText(file);
 }
 
+/* Start website */
 renderCategories();
 renderProducts();
 updateCartCount();
+
 </script>
 </body>
 </html>
