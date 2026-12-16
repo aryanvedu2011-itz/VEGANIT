@@ -18,10 +18,10 @@ color:#183c25;
 header{
 background:#174d2d;
 color:white;
-padding:16px;
+padding:15px;
 position:sticky;
 top:0;
-z-index:5;
+z-index:10;
 }
 
 nav{
@@ -57,50 +57,74 @@ font-size:16px;
 .hero{
 margin:16px;
 padding:32px 20px;
-background:linear-gradient(120deg,#dff0c9,#c6e5ad);
-border-radius:18px;
+background:linear-gradient(120deg,#dff0c9,#bfe3a8);
+border-radius:20px;
 }
 
-.hero h1{font-size:30px;margin-bottom:12px}
+.hero h1{font-size:29px;margin-bottom:12px}
 .hero p{margin-bottom:15px;line-height:1.5}
 
 h2{padding:18px 16px 10px}
 
-/* PREMIUM CATEGORY BOXES */
+/* CATEGORY DESIGN */
 
 .categories{
 display:grid;
 grid-template-columns:repeat(2,1fr);
-gap:14px;
-padding:16px;
+gap:13px;
+padding:14px;
 }
 
-.categories button{
-min-height:95px;
-background:linear-gradient(145deg,#ffffff,#e2f2d9);
+.category-card{
+min-height:112px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:9px;
+background:linear-gradient(145deg,#ffffff,#e0f1d7);
 color:#174d2d;
-font-size:15px;
-font-weight:bold;
 border:1px solid #c9dfbd;
-border-radius:17px;
-box-shadow:0 4px 10px #174d2d18;
-padding:16px 10px;
+border-radius:18px;
+box-shadow:0 5px 13px #174d2d18;
+padding:13px 8px;
 margin:0;
 transition:0.2s;
 }
 
-.categories button:hover{
-transform:translateY(-3px);
-box-shadow:0 7px 15px #174d2d25;
+.category-card:hover{
+transform:translateY(-4px);
+box-shadow:0 8px 17px #174d2d25;
 }
 
-.categories button.active{
+.category-icon{
+width:43px;
+height:43px;
+border-radius:14px;
+background:#d4ebc9;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+}
+
+.category-name{
+font-size:14px;
+font-weight:bold;
+text-align:center;
+}
+
+.category-card.active{
 background:linear-gradient(145deg,#258b43,#174d2d);
 color:white;
 border-color:#174d2d;
 }
 
-/* PRODUCTS */
+.category-card.active .category-icon{
+background:#ffffff30;
+}
+
+/* PRODUCT CARDS */
 
 .products{
 display:grid;
@@ -111,17 +135,18 @@ padding:12px;
 
 .card{
 background:white;
-border-radius:15px;
-padding:12px;
-box-shadow:0 2px 10px #0001;
+border-radius:16px;
+padding:11px;
+box-shadow:0 3px 12px #00000012;
 overflow:hidden;
 }
 
 .card img{
 width:100%;
 height:145px;
-object-fit:cover;
+object-fit:contain;
 border-radius:10px;
+background:#f7faf4;
 }
 
 .placeholder{
@@ -131,21 +156,21 @@ align-items:center;
 justify-content:center;
 background:#edf5e8;
 border-radius:10px;
-font-size:45px;
+font-size:43px;
 }
 
 .card h3{font-size:15px;margin:9px 0}
 .card p{font-weight:bold;margin:8px 0}
-.card button{width:100%}
+.card button{width:100%;margin:3px 0}
 
-/* CART AND ADMIN */
+/* OTHER SECTIONS */
 
 #cart,#checkout,#admin{
 display:none;
 padding:15px;
 background:white;
 margin:15px;
-border-radius:14px;
+border-radius:15px;
 }
 
 input,textarea,select{
@@ -153,7 +178,7 @@ width:100%;
 padding:13px;
 margin:8px 0;
 border:1px solid #ccc;
-border-radius:8px;
+border-radius:9px;
 }
 
 .cartitem,.order{
@@ -164,9 +189,9 @@ margin-bottom:8px;
 
 .adminbox{
 background:#f1f7eb;
-padding:12px;
+padding:13px;
 margin:10px 0;
-border-radius:10px;
+border-radius:12px;
 }
 
 .stats{
@@ -192,7 +217,7 @@ footer{
 text-align:center;
 background:#174d2d;
 color:white;
-padding:22px;
+padding:24px;
 margin-top:25px;
 }
 
@@ -203,6 +228,11 @@ margin-top:25px;
 @media(min-width:700px){
 .categories{grid-template-columns:repeat(4,1fr)}
 .products{grid-template-columns:repeat(4,1fr)}
+}
+
+@media(max-width:350px){
+.category-name{font-size:12px}
+.categories{gap:9px;padding:10px}
 }
 </style>
 </head>
@@ -217,7 +247,6 @@ margin-top:25px;
 <button onclick="showAdmin()">⚙️ Admin</button>
 </div>
 </nav>
-
 <input class="search" id="search"
 placeholder="Search products..."
 oninput="render()">
@@ -226,15 +255,13 @@ oninput="render()">
 <section class="hero">
 <h1>Plants. Delivered Fresh. 🌱</h1>
 <p>Discover your favourite plant-based products at VEGANIT.</p>
-<button onclick="document.getElementById('shop').scrollIntoView()">
-SHOP NOW →
-</button>
+<button onclick="document.getElementById('shop').scrollIntoView()">SHOP NOW →</button>
 </section>
 
-<h2>Shop by Category 🌿</h2>
+<h2>Explore Categories 🌿</h2>
 <div class="categories" id="categories"></div>
 
-<h2 id="shop">Our Products</h2>
+<h2 id="shop">Our Products 🛍️</h2>
 <div class="products" id="products"></div>
 
 <section id="cart">
@@ -315,6 +342,24 @@ const categories=[
 "Cashew Milk"
 ];
 
+const categoryIcons={
+"All":"🌿",
+"Tofu":"🧊",
+"Almond Milk":"🥛",
+"Soya Milk":"🌱",
+"Oat Milk":"🌾",
+"Vegan Paneer":"🧀",
+"Vegan Cheese":"🧀",
+"Vegan Butter":"🧈",
+"Vegan Curd":"🥣",
+"Plant-Based Eggs":"🥚",
+"Vegan Meat":"🍔",
+"Vegan Cosmetics":"🧴",
+"Vegan Leather":"👜",
+"Coconut Milk":"🥥",
+"Cashew Milk":"🥛"
+};
+
 const defaultProducts=[
 {id:1,name:"Plain Tofu",price:90,cat:"Tofu",img:""},
 {id:2,name:"Firm Tofu",price:110,cat:"Tofu",img:""},
@@ -333,7 +378,40 @@ const defaultProducts=[
 {id:15,name:"Almond Milk Protein",price:220,cat:"Almond Milk",img:""}
 ];
 
-let products=JSON.parse(localStorage.getItem("veganitProductsV4")||"null")||defaultProducts;
+// Read old and new saved products.
+// Restore older image URLs if the newer record has no image.
+function readSaved(key){
+try{
+return JSON.parse(localStorage.getItem(key)||"null");
+}catch(e){
+return null;
+}
+}
+
+const oldProducts=readSaved("veganitProductsV3")||[];
+const newProducts=readSaved("veganitProductsV4")||[];
+const oldByName={};
+
+oldProducts.forEach(p=>{
+oldByName[String(p.name).trim().toLowerCase()]=p;
+});
+
+let products;
+
+if(newProducts && newProducts.length){
+products=newProducts.map(p=>{
+let old=oldByName[String(p.name).trim().toLowerCase()];
+return {
+...p,
+img:p.img || (old && old.img) || ""
+};
+});
+}else if(oldProducts && oldProducts.length){
+products=oldProducts;
+}else{
+products=defaultProducts;
+}
+
 let cart={};
 let selectedCategory="All";
 
@@ -342,27 +420,27 @@ localStorage.setItem("veganitProductsV4",JSON.stringify(products));
 }
 
 function getOrders(){
-return JSON.parse(localStorage.getItem("veganitOrdersV4")||"[]");
+return readSaved("veganitOrdersV4")||readSaved("veganitOrdersV3")||[];
 }
 
 function setupCategories(){
+
 document.getElementById("categories").innerHTML=
-["All",...categories].map(c=>
-`<button class="${selectedCategory===c?'active':''}"
-onclick="filterCategory('${c}')">${c}</button>`
-).join("");
+["All",...categories].map(c=>`
+<button class="category-card ${selectedCategory===c?'active':''}"
+onclick="filterCategory('${c}')">
+<span class="category-icon">${categoryIcons[c]}</span>
+<span class="category-name">${c==="All"?"All Products":c}</span>
+</button>
+`).join("");
 
 document.getElementById("pcat").innerHTML=
 '<option value="">Select Product Category</option>'+
 categories.map(c=>`<option value="${c}">${c}</option>`).join("");
 }
 
-function getImage(p){
-return p.img ||
-"https://loremflickr.com/600/400/"+encodeURIComponent(p.name);
-}
-
 function render(){
+
 let q=document.getElementById("search").value.toLowerCase();
 
 let filtered=products.filter(p=>
@@ -373,12 +451,17 @@ p.name.toLowerCase().includes(q)
 document.getElementById("products").innerHTML=
 filtered.map(p=>`
 <div class="card">
-<img src="${getImage(p)}" alt="${p.name}"
-onerror="this.outerHTML='<div class=\\'placeholder\\'>🌿</div>'">
+${p.img ?
+`<img src="${p.img}" alt="${p.name}"
+onerror="this.outerHTML='<div class=\\'placeholder\\'>🌿</div>'">`
+:
+`<div class="placeholder">🌿</div>`
+}
 <h3>${p.name}</h3>
 <p>₹${p.price}</p>
 <button onclick="addToCart(${p.id})">ADD TO CART +</button>
-</div>`).join("")||"No products in this category yet.";
+</div>
+`).join("")||"No products in this category yet.";
 
 setupCategories();
 }
@@ -401,6 +484,7 @@ updateCart();
 }
 
 function updateCart(){
+
 document.getElementById("count").innerText=
 Object.values(cart).reduce((a,b)=>a+b,0);
 
@@ -410,6 +494,7 @@ document.getElementById("cartitems").innerHTML=
 Object.keys(cart).map(id=>{
 let p=products.find(x=>x.id==id);
 if(!p)return "";
+
 let qty=cart[id];
 total+=p.price*qty;
 
@@ -551,16 +636,19 @@ showAdmin();
 }
 
 function showAdmin(){
+
 hideSections();
 document.getElementById("admin").style.display="block";
 
 let orders=getOrders();
+
 let sales=orders.filter(o=>o.status!=="Cancelled")
 .reduce((s,o)=>s+o.total,0);
 
 document.getElementById("productCount").innerText=products.length;
 document.getElementById("orderCount").innerText=orders.length;
 document.getElementById("sales").innerText="₹"+sales;
+
 document.getElementById("pending").innerText=
 orders.filter(o=>o.status==="Pending").length;
 
@@ -571,7 +659,8 @@ products.map(p=>`
 <p class="small">${p.cat}</p>
 <button onclick="editProduct(${p.id})">Edit</button>
 <button class="danger" onclick="deleteProduct(${p.id})">Delete</button>
-</div>`).join("")||"No products.";
+</div>
+`).join("")||"No products.";
 
 document.getElementById("orders").innerHTML=
 orders.slice().reverse().map(o=>`
@@ -586,7 +675,8 @@ ${["Pending","Processing","Shipped","Delivered","Cancelled"].map(s=>
 `<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`
 ).join("")}
 </select>
-</div>`).join("")||"No demo orders yet.";
+</div>
+`).join("")||"No demo orders yet.";
 
 document.getElementById("admin").scrollIntoView();
 }
