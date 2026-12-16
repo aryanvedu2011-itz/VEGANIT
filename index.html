@@ -3,84 +3,461 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#174b2a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VEGANIT | Plant Based Store</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#f4f8ef;color:#243b28}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0}
-header{position:sticky;top:0;z-index:100;background:#174b2a;color:white;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 18px #0002}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px;cursor:pointer}
-.logo span{color:#a9ed78}
-.btn{padding:11px 17px;border-radius:25px;background:#b4ed83;color:#174b2a;font-weight:bold}
-.btn.dark{background:#174b2a;color:white}
-.btn:hover{transform:scale(1.04)}
-.hero{min-height:350px;padding:65px 7%;display:flex;align-items:center;color:white;background:linear-gradient(110deg,#174b2aee,#2d7439bb),url("https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1600");background-position:center;background-size:cover}
-.hero-content{max-width:620px;animation:heroIn 1s}
-.hero h1{font-size:clamp(40px,7vw,68px);margin-bottom:15px}
-.hero p{font-size:18px;line-height:1.6;margin-bottom:23px}
-.hero button{padding:14px 25px;border-radius:25px;background:#b8ed87;color:#174b2a;font-weight:bold}
-.search-wrap{padding:22px 5%;display:flex;gap:10px}
-.search-wrap input{width:100%;padding:15px;border:1px solid #ccd9c6;border-radius:30px;outline:none}
-.section{padding:32px 5%}
-.section h2{font-size:27px;color:#174b2a;margin-bottom:20px}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px}
-.category{background:white;border-radius:17px;overflow:hidden;text-align:center;cursor:pointer;box-shadow:0 4px 15px #0001;transition:.3s}
-.category:hover{transform:translateY(-6px)}
-.category img{width:100%;height:100px;object-fit:cover}
-.category h3{font-size:13px;padding:12px 5px}
-.category.active{outline:3px solid #69a747}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:18px}
-.product{background:white;border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #0001;transition:.3s;animation:fadeUp .5s}
-.product:hover{transform:translateY(-6px)}
-.product img{width:100%;height:165px;object-fit:cover;background:#e7eee1}
-.product-info{padding:14px}
-.product h3{font-size:16px;margin-bottom:7px}
-.product small{color:#73816e}
-.price{font-size:19px;color:#247238;font-weight:bold;margin:12px 0}
-.add{background:#26753b;color:white;padding:11px;border-radius:20px;width:100%;font-weight:bold}
-.add:hover{background:#174b2a}
-footer{background:#174b2a;color:white;padding:35px 5%;text-align:center;line-height:2}
-.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:200;align-items:center;justify-content:center;padding:12px}
-.overlay.show{display:flex}
-.panel{background:white;border-radius:18px;padding:22px;width:min(680px,100%);max-height:92vh;overflow:auto;animation:panelIn .3s}
-.panel h2{color:#174b2a;margin-bottom:16px}
-.close{float:right;background:#eee;padding:8px 12px;border-radius:20px}
-.panel input,.panel select{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd8c7;border-radius:9px;background:white}
-.cart-row,.admin-row,.order-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
-.cart-row img,.admin-row img{width:55px;height:55px;object-fit:cover;border-radius:9px}
-.cart-row button,.admin-row button,.order-row button{padding:8px 11px;border-radius:8px;background:#e6f2df;color:#174b2a}
-.total{font-size:21px;font-weight:bold;margin:18px 0}
-.admin-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
-.admin-tabs button{padding:9px 13px;border-radius:20px;background:#e5f1df}
-.admin-row{flex-wrap:wrap}
-.empty{text-align:center;padding:20px;color:#63775d}
-@keyframes heroIn{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
-@keyframes panelIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@keyframes float{50%{transform:translateY(-8px)}}
-@keyframes pulse{50%{transform:scale(1.04)}}
-@media(max-width:600px){
-header{padding:12px 4%}
-.logo{font-size:21px}
-.btn{padding:9px 12px;font-size:12px}
-.hero{padding:48px 6%;min-height:300px}
-.section{padding:25px 4%}
-.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.product img{height:125px}
-.product-info{padding:10px}
-.product h3{font-size:14px}
-.price{font-size:16px}
-.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.category img{height:75px}
-.category h3{font-size:11px}
+
+body{
+font-family:Arial,sans-serif;
+background:#f5f8ef;
+color:#183c25;
+overflow-x:hidden;
 }
+
+header{
+background:#174d2d;
+color:white;
+padding:15px;
+position:sticky;
+top:0;
+z-index:10;
+box-shadow:0 3px 15px #0002;
+animation:headerDrop .7s ease both;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+animation:logoAppear 1s ease both;
+}
+
+.logo span{
+display:inline-block;
+animation:leafSpin 4s ease-in-out infinite;
+}
+
+button{
+border:0;
+border-radius:10px;
+padding:11px 14px;
+background:#258b43;
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin:3px;
+transition:transform .25s,background .25s,box-shadow .25s;
+}
+
+button:hover{
+transform:translateY(-3px) scale(1.03);
+background:#176e32;
+box-shadow:0 6px 15px #174d2d30;
+}
+
+button:active{
+transform:scale(.94);
+}
+
+.search{
+width:100%;
+padding:14px;
+margin-top:13px;
+border:0;
+border-radius:10px;
+font-size:16px;
+transition:box-shadow .3s;
+}
+
+.search:focus{
+outline:none;
+box-shadow:0 0 0 3px #8fcf83;
+}
+
+.hero{
+margin:16px;
+padding:32px 20px;
+background:linear-gradient(120deg,#dff0c9,#bfe3a8);
+border-radius:20px;
+position:relative;
+overflow:hidden;
+animation:heroEnter 1s ease both;
+}
+
+.hero h1{
+font-size:29px;
+margin-bottom:12px;
+animation:fadeUp .8s .2s both;
+}
+
+.hero p{
+margin-bottom:15px;
+line-height:1.5;
+animation:fadeUp .8s .4s both;
+}
+
+.hero button{
+animation:fadeUp .8s .6s both;
+}
+
+.hero::before,
+.hero::after{
+position:absolute;
+pointer-events:none;
+opacity:.5;
+font-size:35px;
+}
+
+.hero::before{
+content:"🍃";
+right:12%;
+top:15%;
+animation:floatLeaf 5s ease-in-out infinite;
+}
+
+.hero::after{
+content:"🌿";
+right:35%;
+bottom:8%;
+animation:floatLeaf 6s ease-in-out infinite reverse;
+}
+
+h2{
+padding:18px 16px 10px;
+}
+
+.categories{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:13px;
+padding:14px;
+}
+
+.category-card{
+min-height:112px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:9px;
+background:linear-gradient(145deg,#fff,#e0f1d7);
+color:#174d2d;
+border:1px solid #c9dfbd;
+border-radius:18px;
+box-shadow:0 5px 13px #174d2d18;
+padding:13px 8px;
+margin:0;
+transition:transform .3s,box-shadow .3s,background .3s;
+animation:cardAppear .6s both;
+animation-delay:var(--delay,0s);
+}
+
+.category-card:hover{
+transform:translateY(-7px) scale(1.035);
+box-shadow:0 12px 22px #174d2d30;
+}
+
+.category-icon{
+width:43px;
+height:43px;
+border-radius:14px;
+background:#d4ebc9;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+transition:transform .4s;
+}
+
+.category-card:hover .category-icon{
+transform:rotate(-12deg) scale(1.18);
+}
+
+.category-name{
+font-size:14px;
+font-weight:bold;
+text-align:center;
+}
+
+.category-card.active{
+background:linear-gradient(145deg,#258b43,#174d2d);
+color:white;
+border-color:#174d2d;
+}
+
+.category-card.active .category-icon{
+background:#ffffff30;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+padding:12px;
+}
+
+.card{
+background:white;
+border-radius:16px;
+padding:11px;
+box-shadow:0 3px 12px #00000012;
+overflow:hidden;
+transition:transform .3s,box-shadow .3s;
+animation:productAppear .65s both;
+animation-delay:var(--delay,0s);
+}
+
+.card:hover{
+transform:translateY(-7px);
+box-shadow:0 12px 24px #174d2d25;
+}
+
+.card img{
+width:100%;
+height:145px;
+object-fit:contain;
+border-radius:10px;
+background:#f7faf4;
+transition:transform .4s;
+}
+
+.card:hover img{
+transform:scale(1.06);
+}
+
+.placeholder{
+height:145px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#edf5e8;
+border-radius:10px;
+font-size:43px;
+animation:placeholderPulse 3s infinite;
+}
+
+.card h3{
+font-size:15px;
+margin:9px 0;
+}
+
+.card p{
+font-weight:bold;
+margin:8px 0;
+color:#258b43;
+}
+
+.card button{
+width:100%;
+margin:3px 0;
+}
+
+.added{
+background:#174d2d!important;
+animation:addBounce .4s ease;
+}
+
+#cart,#checkout,#admin{
+display:none;
+padding:15px;
+background:white;
+margin:15px;
+border-radius:15px;
+}
+
+.panel-enter{
+animation:panelEnter .5s ease both;
+}
+
+input,textarea,select{
+width:100%;
+padding:13px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:9px;
+font-size:14px;
+}
+
+textarea{min-height:75px}
+
+.cartitem,.order{
+padding:13px;
+border-bottom:1px solid #ddd;
+margin-bottom:8px;
+animation:fadeUp .4s both;
+}
+
+#count{
+display:inline-block;
+}
+
+.count-bump{
+animation:countBump .4s ease;
+}
+
+.adminbox{
+background:#f1f7eb;
+padding:13px;
+margin:10px 0;
+border-radius:12px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+padding:10px;
+}
+
+.stat{
+background:#e1efda;
+padding:18px;
+border-radius:12px;
+text-align:center;
+transition:transform .3s;
+animation:cardAppear .6s both;
+}
+
+.stat:hover{
+transform:translateY(-5px);
+}
+
+.stat strong{
+font-size:24px;
+display:block;
+}
+
+.edit-actions{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+}
+
+.danger{background:#c0392b}
+.gray{background:#777}
+
+.small{
+font-size:12px;
+color:#666;
+}
+
+.backupbox{
+background:#e5f2dc;
+padding:14px;
+border:1px solid #b8d5a9;
+border-radius:12px;
+margin:10px 0;
+}
+
+.backupbox button{
+width:100%;
+margin:6px 0;
+}
+
+footer{
+text-align:center;
+background:#174d2d;
+color:white;
+padding:24px;
+margin-top:25px;
+animation:fadeUp .8s both;
+}
+
+footer h2{
+animation:logoAppear 1s both;
+}
+
+/* ANIMATION KEYFRAMES */
+
+@keyframes headerDrop{
+from{transform:translateY(-100%);opacity:0}
+to{transform:translateY(0);opacity:1}
+}
+
+@keyframes logoAppear{
+from{opacity:0;transform:scale(.7)}
+to{opacity:1;transform:scale(1)}
+}
+
+@keyframes leafSpin{
+0%,100%{transform:rotate(0deg)}
+50%{transform:rotate(20deg)}
+}
+
+@keyframes heroEnter{
+from{opacity:0;transform:translateY(25px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(18px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes floatLeaf{
+0%,100%{transform:translateY(0) rotate(0deg)}
+50%{transform:translateY(-22px) rotate(20deg)}
+}
+
+@keyframes cardAppear{
+from{opacity:0;transform:translateY(25px) scale(.95)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes productAppear{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes placeholderPulse{
+0%,100%{background:#edf5e8}
+50%{background:#dcebd3}
+}
+
+@keyframes addBounce{
+0%{transform:scale(1)}
+50%{transform:scale(1.08)}
+100%{transform:scale(1)}
+}
+
+@keyframes countBump{
+0%{transform:scale(1)}
+50%{transform:scale(1.7);color:#b8f5a8}
+100%{transform:scale(1)}
+}
+
+@keyframes panelEnter{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* MOBILE AND DESKTOP */
+
+@media(min-width:700px){
+.categories{grid-template-columns:repeat(4,1fr)}
+.products{grid-template-columns:repeat(4,1fr)}
+.hero{padding:55px 35px}
+.hero h1{font-size:38px}
+}
+
 @media(prefers-reduced-motion:reduce){
-*,*::before,*::after{animation:none!important;transition:none!important}
+*,*::before,*::after{
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+scroll-behavior:auto!important;
+transition-duration:.01ms!important;
+}
 }
 </style>
 </head>
@@ -88,520 +465,640 @@ header{padding:12px 4%}
 <body>
 
 <header>
-<div class="logo" id="logo">VEGAN<span>IT</span> 🌿</div>
-<button class="btn" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button>
+<nav>
+<div class="logo"><span>🌿</span> VEGANIT</div>
+<div>
+<button onclick="showCart()">🛒 Cart (<span id="count">0</span>)</button>
+<button onclick="showAdmin()">⚙️ Admin</button>
+</div>
+</nav>
+<input class="search" id="search" placeholder="Search products..." oninput="render()">
 </header>
 
 <section class="hero">
-<div class="hero-content">
-<h1>Eat Green.<br>Live Better. 🌱</h1>
-<p>Discover a world of delicious plant-based products. Fresh choices, better living, a greener planet.</p>
-<button onclick="document.getElementById('shop').scrollIntoView()">Explore Products →</button>
-</div>
+<h1>Plants. Delivered Fresh. 🌱</h1>
+<p>Discover your favourite plant-based products at VEGANIT.</p>
+<button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button>
 </section>
 
-<div class="search-wrap">
-<input id="search" placeholder="🔍 Search vegan products..." oninput="renderProducts()">
-</div>
-
-<section class="section">
-<h2>🌿 Explore Categories</h2>
+<h2>Explore Categories 🌿</h2>
 <div class="categories" id="categories"></div>
+
+<h2 id="shop">Our Products 🛍️</h2>
+<div class="products" id="products"></div>
+
+<section id="cart">
+<h2>Your Cart 🛒</h2>
+<div id="cartitems"></div>
+<h3 id="total">Total: ₹0</h3>
+<button onclick="showCheckout()">Proceed to Checkout</button>
+<button class="gray" onclick="hideSections()">Continue Shopping</button>
 </section>
 
-<section class="section" id="shop">
-<h2 id="productHeading">🛍️ All Products</h2>
-<div class="products" id="products"></div>
+<section id="checkout">
+<h2>Demo Delivery Details</h2>
+<p class="small">School project only. Use sample details, not real personal information.</p>
+<form onsubmit="placeOrder(event)">
+<input id="name" placeholder="Demo Customer Name" required>
+<input id="phone" placeholder="Demo Phone Number" required>
+<textarea id="address" placeholder="Demo Address" required></textarea>
+<button type="submit">PLACE DEMO ORDER</button>
+</form>
+</section>
+
+<section id="admin">
+<h2>🌿 VEGANIT Admin Dashboard</h2>
+
+<div class="stats">
+<div class="stat"><strong id="productCount">0</strong>Products</div>
+<div class="stat"><strong id="orderCount">0</strong>Orders</div>
+<div class="stat"><strong id="sales">₹0</strong>Total Sales</div>
+<div class="stat"><strong id="pending">0</strong>Pending Orders</div>
+</div>
+
+<div class="adminbox">
+<h3>💾 Backup & Restore</h3>
+<div class="backupbox">
+<p><b>Download your backup</b></p>
+<p class="small">Save your products, image URLs, categories, prices and orders.</p>
+<button type="button" onclick="downloadBackup()">⬇️ DOWNLOAD BACKUP</button>
+
+<hr style="margin:12px 0;border:0;border-top:1px solid #b8d5a9">
+
+<p><b>Restore your backup</b></p>
+<p class="small">Choose a VEGANIT backup JSON file.</p>
+<input type="file" id="backupFile" accept=".json,application/json" onchange="restoreBackup(event)">
+</div>
+<p class="small">Keep your downloaded backup file safe. Restoring replaces the saved data in the matching storage keys.</p>
+</div>
+
+<div class="adminbox">
+<h3 id="formTitle">➕ Add New Product</h3>
+<form id="productForm" onsubmit="saveProduct(event)">
+<input id="pname" placeholder="Product Name" required>
+<input id="pprice" type="number" min="1" placeholder="Price in ₹" required>
+<select id="pcat" required>
+<option value="">Select Product Category</option>
+</select>
+<input id="pimg" type="url" placeholder="Direct Image URL">
+<div class="edit-actions">
+<button type="submit" id="saveButton">ADD PRODUCT</button>
+<button type="button" class="gray" id="cancelEdit" onclick="cancelEdit()" style="display:none">CANCEL EDIT</button>
+</div>
+</form>
+</div>
+
+<div class="adminbox">
+<h3>📦 Manage Products</h3>
+<div id="manageProducts"></div>
+</div>
+
+<div class="adminbox">
+<h3>🛍️ Demo Orders</h3>
+<div id="orders"></div>
+</div>
+
+<button class="gray" onclick="hideSections()">Back to Store</button>
 </section>
 
 <footer>
-<h2>VEGANIT 🌱</h2>
-<p>Plant Based Store | Eat Green. Live Better.</p>
-<p>Choose plants. Choose a better tomorrow.</p>
-<p>School project only. Use sample details, not real personal information.</p>
+<h2>🌿 VEGANIT</h2>
+<p>Pure Plants. Pure Goodness.</p>
+<p>Thank you for choosing plant-based living!</p>
 </footer>
 
-<div class="overlay" id="cartOverlay">
-<div class="panel">
-<button class="close" onclick="closeCart()">✕</button>
-<h2>🛒 Your Shopping Cart</h2>
-<div id="cartItems"></div>
-<div class="total" id="cartTotal">Total: ₹0</div>
-<button class="btn dark" style="width:100%" onclick="checkout()">Proceed to Checkout</button>
-</div>
-</div>
-
-<div class="overlay" id="adminOverlay">
-<div class="panel">
-<button class="close" onclick="closeAdmin()">✕</button>
-<h2>🔐 VEGANIT Admin</h2>
-<div id="adminContent"></div>
-</div>
-</div>
-
 <script>
-const ADMIN_PASSWORD="0atoratok";
 
-const categoriesData=[
-{name:"Tofu",image:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500",items:["Plain Tofu","Firm Tofu","Silken Tofu","Smoked Tofu","Peri Peri Tofu","Masala Tofu","Tofu Nuggets","Organic Tofu","Marinated Tofu"]},
-{name:"Almond Milk",image:"https://images.unsplash.com/photo-1600788886242-5c96aabe3757?w=500",items:["Original Almond Milk","Unsweetened Almond Milk","Vanilla Almond Milk","Chocolate Almond Milk","Barista Almond Milk","Protein Almond Milk"]},
-{name:"Soya Milk",image:"https://images.unsplash.com/photo-1563636619-e9143da7973b?w=500",items:["Original Soya Milk","Unsweetened Soya Milk","Vanilla Soya Milk","Chocolate Soya Milk"]},
-{name:"Oat Milk",image:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500",items:["Original Oat Milk","Barista Oat Milk","Chocolate Oat Milk","Vanilla Oat Milk"]},
-{name:"Vegan Paneer",image:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500",items:["Plain Vegan Paneer","Herb Vegan Paneer","Masala Vegan Paneer"]},
-{name:"Vegan Cheese",image:"https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=500",items:["Vegan Cheddar","Vegan Mozzarella","Vegan Parmesan","Vegan Cheese Slices"]},
-{name:"Vegan Butter",image:"https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=500",items:["Original Vegan Butter","Salted Vegan Butter","Garlic Vegan Butter"]},
-{name:"Vegan Curd",image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500",items:["Plain Vegan Curd","Coconut Curd","Almond Curd","Soy Curd"]},
-{name:"Plant-Based Eggs",image:"https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?w=500",items:["Plant-Based Egg Mix","Vegan Scramble Mix","Vegan Egg Alternative"]},
-{name:"Vegan Meat",image:"https://images.unsplash.com/photo-1529042410759-befb1204b468?w=500",items:["Vegan Chicken","Vegan Sausages","Vegan Burger Patty","Vegan Keema"]},
-{name:"Vegan Cosmetics",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500",items:["Vegan Face Wash","Vegan Moisturizer","Vegan Lip Balm"]},
-{name:"Vegan Leather",image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500",items:["Vegan Leather Wallet","Vegan Leather Bag","Vegan Leather Belt"]},
-{name:"Coconut Milk",image:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500",items:["Original Coconut Milk","Unsweetened Coconut Milk","Coconut Cream"]},
-{name:"Cashew Milk",image:"https://images.unsplash.com/photo-1600788886242-5c96aabe3757?w=500",items:["Original Cashew Milk","Unsweetened Cashew Milk","Vanilla Cashew Milk"]}
+/* CATEGORIES */
+
+const categories=[
+"Tofu","Almond Milk","Soya Milk","Oat Milk",
+"Vegan Paneer","Vegan Cheese","Vegan Butter",
+"Vegan Curd","Plant-Based Eggs","Vegan Meat",
+"Vegan Cosmetics","Vegan Leather","Coconut Milk","Cashew Milk"
 ];
 
-let defaultProducts=[];
-categoriesData.forEach((cat,index)=>{
-cat.items.forEach((name,i)=>{
-defaultProducts.push({
-id:"p"+index+"_"+i,
-name:name,
-category:cat.name,
-price:index===11?499:(index===10?199:99+i*20),
-image:cat.image,
-description:"A delicious plant-based choice from VEGANIT."
-});
-});
-});
+const categoryIcons={
+"All":"🌿",
+"Tofu":"🧊",
+"Almond Milk":"🥛",
+"Soya Milk":"🌱",
+"Oat Milk":"🌾",
+"Vegan Paneer":"🧀",
+"Vegan Cheese":"🧀",
+"Vegan Butter":"🧈",
+"Vegan Curd":"🥣",
+"Plant-Based Eggs":"🥚",
+"Vegan Meat":"🍔",
+"Vegan Cosmetics":"🧴",
+"Vegan Leather":"👜",
+"Coconut Milk":"🥥",
+"Cashew Milk":"🥛"
+};
 
-function loadArray(keys,fallback){
-for(const key of keys){
+/* DEFAULT PRODUCTS */
+
+const defaultProducts=[
+{id:1,name:"Plain Tofu",price:90,cat:"Tofu",img:""},
+{id:2,name:"Firm Tofu",price:110,cat:"Tofu",img:""},
+{id:3,name:"Silken Tofu",price:120,cat:"Tofu",img:""},
+{id:4,name:"Smoked Tofu",price:150,cat:"Tofu",img:""},
+{id:5,name:"Peri Peri Tofu",price:140,cat:"Tofu",img:""},
+{id:6,name:"Masala Tofu",price:130,cat:"Tofu",img:""},
+{id:7,name:"Tofu Nuggets",price:160,cat:"Tofu",img:""},
+{id:8,name:"Organic Tofu",price:180,cat:"Tofu",img:""},
+{id:9,name:"Marinated Tofu",price:150,cat:"Tofu",img:""},
+{id:10,name:"Original Almond Milk",price:150,cat:"Almond Milk",img:""},
+{id:11,name:"Unsweetened Almond Milk",price:170,cat:"Almond Milk",img:""},
+{id:12,name:"Vanilla Almond Milk",price:180,cat:"Almond Milk",img:""},
+{id:13,name:"Chocolate Almond Milk",price:190,cat:"Almond Milk",img:""},
+{id:14,name:"Barista Almond Milk",price:200,cat:"Almond Milk",img:""},
+{id:15,name:"Almond Milk Protein",price:220,cat:"Almond Milk",img:""}
+];
+
+/* STORAGE AND OLD IMAGE MIGRATION */
+
+function readSaved(key){
 try{
-const value=localStorage.getItem(key);
-if(value){
-const parsed=JSON.parse(value);
-if(Array.isArray(parsed))return parsed;
+return JSON.parse(localStorage.getItem(key)||"null");
+}catch(e){
+return null;
 }
-}catch(e){}
-}
-return fallback;
 }
 
-let products=loadArray(["veganitProductsV4","veganitProductsV3"],defaultProducts);
-let orders=loadArray(["veganitOrdersV4","veganitOrdersV3"],[]);
-let cart=[];
-let activeCategory="All";
-let isAdmin=sessionStorage.getItem("veganitAdminAuth")==="yes";
+const oldProducts=readSaved("veganitProductsV3");
+const newProducts=readSaved("veganitProductsV4");
+
+let products;
+
+if(Array.isArray(newProducts)){
+products=newProducts.map(p=>{
+let old=Array.isArray(oldProducts)?
+oldProducts.find(x=>
+String(x.name).toLowerCase()===String(p.name).toLowerCase()
+):null;
+
+return {...p,img:p.img||(old&&old.img)||""};
+});
+}else if(Array.isArray(oldProducts)){
+products=oldProducts;
+}else{
+products=defaultProducts;
+}
+
+let cart={};
+let selectedCategory="All";
+let editingId=null;
 
 function saveProducts(){
 localStorage.setItem("veganitProductsV4",JSON.stringify(products));
-localStorage.setItem("veganitProductsV3",JSON.stringify(products));
-}
-function saveOrders(){
-localStorage.setItem("veganitOrdersV4",JSON.stringify(orders));
-localStorage.setItem("veganitOrdersV3",JSON.stringify(orders));
 }
 
-if(!localStorage.getItem("veganitProductsV4"))saveProducts();
-if(!localStorage.getItem("veganitOrdersV4"))saveOrders();
-
-/* 100 generated animation effects */
-(function(){
-let css="";
-for(let i=1;i<=100;i++){
-let a=(i%9)-4,b=(i%7)-3;
-let s=1+(i%5)*.008;
-let r=(i%2?1:-1)*(i%4);
-css+=`@keyframes vegan${i}{
-0%{transform:translate(0,0) rotate(0) scale(1)}
-50%{transform:translate(${b}px,${a}px) rotate(${r}deg) scale(${s})}
-100%{transform:translate(0,0) rotate(0) scale(1)}
-}`;
-}
-const style=document.createElement("style");
-style.textContent=css;
-document.head.appendChild(style);
-})();
-
-function safe(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+function getOrders(){
+let current=readSaved("veganitOrdersV4");
+let old=readSaved("veganitOrdersV3");
+return Array.isArray(current)?current:(Array.isArray(old)?old:[]);
 }
 
-function safeImage(url){
-try{
-const u=new URL(url);
-return ["https:","http:"].includes(u.protocol)?u.href:"";
-}catch(e){return "";}
+/* CATEGORY DISPLAY */
+
+function setupCategories(){
+document.getElementById("categories").innerHTML=
+["All",...categories].map((c,i)=>`
+<button class="category-card ${selectedCategory===c?'active':''}"
+style="--delay:${Math.min(i*.045,.6)}s"
+onclick="filterCategory('${c}')">
+<span class="category-icon">${categoryIcons[c]}</span>
+<span class="category-name">${c==="All"?"All Products":c}</span>
+</button>
+`).join("");
+
+document.getElementById("pcat").innerHTML=
+'<option value="">Select Product Category</option>'+
+categories.map(c=>`<option value="${c}">${c}</option>`).join("");
 }
 
-function applyAnimations(){
-document.querySelectorAll(".product,.category").forEach((el,i)=>{
-el.style.animationName="vegan"+((i%100)+1);
-el.style.animationDuration=(2+(i%5)*.3)+"s";
-el.style.animationIterationCount="infinite";
-});
+/* IMAGE HANDLING */
+
+function imageFailed(img){
+img.outerHTML='<div class="placeholder">🌿</div>';
 }
 
-function renderCategories(){
-const box=document.getElementById("categories");
-box.innerHTML="";
+/* PRODUCT DISPLAY */
 
-const all=document.createElement("div");
-all.className="category "+(activeCategory==="All"?"active":"");
-all.innerHTML='<img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500"><h3>All Products</h3>';
-all.onclick=()=>filterCategory("All");
-box.appendChild(all);
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
 
-categoriesData.forEach(cat=>{
-const el=document.createElement("div");
-el.className="category "+(activeCategory===cat.name?"active":"");
-el.innerHTML=`<img src="${safeImage(cat.image)}"><h3>${safe(cat.name)}</h3>`;
-el.onclick=()=>filterCategory(cat.name);
-box.appendChild(el);
-});
-applyAnimations();
-}
-
-function filterCategory(name){
-activeCategory=name;
-document.getElementById("productHeading").textContent=name==="All"?"🛍️ All Products":"🛍️ "+name;
-renderCategories();
-renderProducts();
-}
-
-function renderProducts(){
-const box=document.getElementById("products");
-const search=document.getElementById("search").value.toLowerCase();
-
-const filtered=products.filter(p=>
-(activeCategory==="All"||p.category===activeCategory)&&
-(p.name.toLowerCase().includes(search)||p.category.toLowerCase().includes(search))
+let filtered=products.filter(p=>
+(selectedCategory==="All"||p.cat===selectedCategory)&&
+String(p.name).toLowerCase().includes(q)
 );
 
-box.innerHTML="";
-if(!filtered.length){
-box.innerHTML='<p class="empty">No products found.</p>';
+document.getElementById("products").innerHTML=
+filtered.map((p,i)=>`
+<div class="card" style="--delay:${Math.min(i*.06,.6)}s">
+${p.img?
+`<img src="${p.img}" alt="${p.name}" onerror="imageFailed(this)">`
+:
+`<div class="placeholder">🌿</div>`
+}
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+<button onclick="addToCart(${p.id},this)">ADD TO CART +</button>
+</div>
+`).join("")||"No products in this category yet.";
+
+setupCategories();
+}
+
+function filterCategory(c){
+selectedCategory=c;
+render();
+document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+
+/* ADD AND EDIT PRODUCT */
+
+function saveProduct(e){
+e.preventDefault();
+
+let name=document.getElementById("pname").value.trim();
+let price=Number(document.getElementById("pprice").value);
+let cat=document.getElementById("pcat").value;
+let img=document.getElementById("pimg").value.trim();
+
+if(!name||price<=0||!categories.includes(cat)){
+alert("Please enter valid product details.");
 return;
 }
 
-filtered.forEach(p=>{
-const el=document.createElement("div");
-el.className="product";
-el.innerHTML=`
-<img src="${safeImage(p.image)}" alt="${safe(p.name)}"
-onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700'">
-<div class="product-info">
-<h3>${safe(p.name)}</h3>
-<small>${safe(p.category)}</small>
-<p class="price">₹${Number(p.price)||0}</p>
-<button class="add" onclick="addToCart('${safe(p.id)}')">Add to Cart +</button>
-</div>`;
-box.appendChild(el);
-});
-applyAnimations();
-}
-
-function addToCart(id){
-const p=products.find(x=>x.id===id);
+if(editingId!==null){
+let p=products.find(x=>String(x.id)===String(editingId));
 if(!p)return;
-const existing=cart.find(x=>x.id===id);
-if(existing)existing.qty++;
-else cart.push({...p,qty:1});
-updateCartCount();
-}
 
-function updateCartCount(){
-document.getElementById("cartCount").textContent=cart.reduce((n,p)=>n+p.qty,0);
-}
+p.name=name;
+p.price=price;
+p.cat=cat;
+p.img=img;
 
-function openCart(){
-renderCart();
-document.getElementById("cartOverlay").classList.add("show");
-}
-function closeCart(){
-document.getElementById("cartOverlay").classList.remove("show");
-}
-
-function changeQty(id,change){
-const item=cart.find(x=>x.id===id);
-if(!item)return;
-item.qty+=change;
-if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
-renderCart();
-updateCartCount();
-}
-
-function renderCart(){
-const box=document.getElementById("cartItems");
-box.innerHTML="";
-if(!cart.length)box.innerHTML='<p class="empty">Your cart is empty. Start shopping! 🌱</p>';
-
-cart.forEach(p=>{
-box.innerHTML+=`
-<div class="cart-row">
-<img src="${safeImage(p.image)}">
-<div style="flex:1"><b>${safe(p.name)}</b><br>₹${p.price} × ${p.qty}</div>
-<div>
-<button onclick="changeQty('${safe(p.id)}',-1)">−</button>
-<button onclick="changeQty('${safe(p.id)}',1)">+</button>
-</div>
-</div>`;
-});
-
-const total=cart.reduce((n,p)=>n+(Number(p.price)||0)*p.qty,0);
-document.getElementById("cartTotal").textContent="Total: ₹"+total;
-}
-
-function checkout(){
-if(!cart.length){alert("Your cart is empty.");return;}
-const name=prompt("Enter a sample customer name:");
-if(!name)return;
-
-const total=cart.reduce((n,p)=>n+(Number(p.price)||0)*p.qty,0);
-orders.unshift({
-id:"VG"+Date.now(),
-name:name,
-items:cart.map(p=>({name:p.name,qty:p.qty,price:p.price})),
-total:total,
-status:"Pending",
-date:new Date().toLocaleString()
-});
-saveOrders();
-cart=[];
-updateCartCount();
-closeCart();
-alert("Your order has been placed successfully!");
-}
-
-/* Five taps on logo */
-let logoTaps=0;
-let logoTapTimer;
-document.getElementById("logo").addEventListener("click",()=>{
-logoTaps++;
-clearTimeout(logoTapTimer);
-if(logoTaps>=5){
-logoTaps=0;
-adminLogin();
-}
-logoTapTimer=setTimeout(()=>logoTaps=0,2500);
-});
-
-function adminLogin(){
-if(isAdmin){openAdmin();return;}
-const password=prompt("Enter VEGANIT Admin Password:");
-if(password===null)return;
-
-if(password===ADMIN_PASSWORD){
-isAdmin=true;
-sessionStorage.setItem("veganitAdminAuth","yes");
-openAdmin();
-}else alert("Incorrect password!");
-}
-
-function closeAdmin(){
-document.getElementById("adminOverlay").classList.remove("show");
-}
-
-function openAdmin(){
-if(!isAdmin)return;
-document.getElementById("adminOverlay").classList.add("show");
-renderAdmin("dashboard");
-}
-
-function renderAdmin(tab){
-if(!isAdmin)return;
-const box=document.getElementById("adminContent");
-
-let html=`
-<div class="admin-tabs">
-<button onclick="renderAdmin('dashboard')">Dashboard</button>
-<button onclick="renderAdmin('products')">Products</button>
-<button onclick="renderAdmin('orders')">Orders</button>
-<button onclick="renderAdmin('backup')">Backup</button>
-<button onclick="adminLogout()">Logout</button>
-</div>`;
-
-if(tab==="dashboard"){
-html+=`
-<h3>Welcome to VEGANIT Admin</h3>
-<p style="margin:15px 0">Total Products: <b>${products.length}</b></p>
-<p style="margin:15px 0">Total Orders: <b>${orders.length}</b></p>
-<p style="margin:15px 0">Categories: <b>${categoriesData.length}</b></p>`;
-}
-
-if(tab==="products"){
-html+=`
-<h3>Add New Product</h3>
-<input id="newName" placeholder="Product name">
-<select id="newCategory">${categoriesData.map(c=>`<option value="${safe(c.name)}">${safe(c.name)}</option>`).join("")}</select>
-<input id="newPrice" type="number" min="1" placeholder="Price in ₹">
-<input id="newImage" placeholder="Direct image URL">
-<input id="newDescription" placeholder="Product description">
-<button class="btn dark" onclick="addProduct()">Add Product</button>
-<hr style="margin:20px 0">
-<h3>Existing Products (${products.length})</h3>`;
-
-products.forEach(p=>{
-html+=`
-<div class="admin-row">
-<img src="${safeImage(p.image)}">
-<div style="flex:1"><b>${safe(p.name)}</b><br>₹${p.price}</div>
-<button onclick="editProduct('${safe(p.id)}')">Edit</button>
-<button onclick="deleteProduct('${safe(p.id)}')">Delete</button>
-</div>`;
-});
-}
-
-if(tab==="orders"){
-html+="<h3>Customer Orders</h3>";
-if(!orders.length)html+='<p class="empty">No orders yet.</p>';
-
-orders.forEach(o=>{
-html+=`
-<div class="order-row">
-<div style="flex:1">
-<b>${safe(o.name)}</b><br>
-<small>${safe(o.id)} | ₹${o.total}</small><br>
-<small>${safe(o.date)}</small><br>
-<small>Status: ${safe(o.status)}</small>
-</div>
-<select onchange="updateOrder('${safe(o.id)}',this.value)">
-<option ${o.status==="Pending"?"selected":""}>Pending</option>
-<option ${o.status==="Processing"?"selected":""}>Processing</option>
-<option ${o.status==="Shipped"?"selected":""}>Shipped</option>
-<option ${o.status==="Delivered"?"selected":""}>Delivered</option>
-<option ${o.status==="Cancelled"?"selected":""}>Cancelled</option>
-</select>
-</div>`;
-});
-}
-
-if(tab==="backup"){
-html+=`
-<h3>Backup & Restore</h3>
-<p style="margin:12px 0">Download a backup of your products and orders.</p>
-<button class="btn dark" onclick="downloadBackup()">Download Backup</button>
-<p style="margin:18px 0 8px">Restore a previous JSON backup:</p>
-<input type="file" id="restoreFile" accept=".json,application/json">
-<button class="btn dark" onclick="restoreBackup()">Restore Backup</button>`;
-}
-box.innerHTML=html;
-}
-
-function adminLogout(){
-isAdmin=false;
-sessionStorage.removeItem("veganitAdminAuth");
-closeAdmin();
-alert("You have logged out.");
-}
-
-function addProduct(){
-const name=document.getElementById("newName").value.trim();
-const category=document.getElementById("newCategory").value;
-const price=Number(document.getElementById("newPrice").value);
-const image=document.getElementById("newImage").value.trim();
-const description=document.getElementById("newDescription").value.trim();
-
-if(!name||price<=0||!safeImage(image)){
-alert("Enter valid product details and image URL.");
-return;
-}
-
+alert("Product updated successfully!");
+}else{
 products.push({
-id:"custom"+Date.now(),
+id:Date.now(),
 name:name,
-category:category,
 price:price,
-image:image,
-description:description||"Plant-based product."
+cat:cat,
+img:img
 });
 
-saveProducts();
-renderProducts();
-renderAdmin("products");
 alert("Product added successfully!");
 }
 
+saveProducts();
+cancelEdit();
+render();
+showAdmin();
+}
+
 function editProduct(id){
-const p=products.find(x=>x.id===id);
+let p=products.find(x=>String(x.id)===String(id));
 if(!p)return;
 
-const name=prompt("Product name:",p.name);
-if(name===null)return;
-const price=prompt("Product price:",p.price);
-if(price===null)return;
-const image=prompt("Image URL:",p.image);
-if(image===null)return;
-const category=prompt("Category:",p.category);
-if(category===null)return;
+editingId=p.id;
+document.getElementById("pname").value=p.name;
+document.getElementById("pprice").value=p.price;
+document.getElementById("pcat").value=p.cat;
+document.getElementById("pimg").value=p.img||"";
 
-p.name=name.trim()||p.name;
-p.price=Number(price)||p.price;
-p.image=safeImage(image)||p.image;
-if(categoriesData.some(c=>c.name===category.trim()))p.category=category.trim();
+document.getElementById("formTitle").innerText="✏️ Edit Product";
+document.getElementById("saveButton").innerText="SAVE CHANGES";
+document.getElementById("cancelEdit").style.display="inline-block";
+document.getElementById("admin").scrollIntoView({behavior:"smooth"});
+}
 
-saveProducts();
-renderProducts();
-renderAdmin("products");
+function cancelEdit(){
+editingId=null;
+document.getElementById("productForm").reset();
+document.getElementById("formTitle").innerText="➕ Add New Product";
+document.getElementById("saveButton").innerText="ADD PRODUCT";
+document.getElementById("cancelEdit").style.display="none";
 }
 
 function deleteProduct(id){
 if(!confirm("Delete this product?"))return;
-products=products.filter(p=>p.id!==id);
+
+products=products.filter(p=>String(p.id)!==String(id));
 saveProducts();
-renderProducts();
-renderAdmin("products");
+render();
+showAdmin();
 }
 
-function updateOrder(id,status){
-const order=orders.find(o=>o.id===id);
-if(!order)return;
-order.status=status;
-saveOrders();
-renderAdmin("orders");
+/* CART AND ADD-TO-CART ANIMATION */
+
+function addToCart(id,button){
+cart[id]=(cart[id]||0)+1;
+updateCart();
+
+let count=document.getElementById("count");
+count.classList.remove("count-bump");
+void count.offsetWidth;
+count.classList.add("count-bump");
+
+if(button){
+let originalText=button.innerText;
+button.innerText="✓ ADDED!";
+button.classList.add("added");
+
+setTimeout(()=>{
+button.innerText=originalText;
+button.classList.remove("added");
+},900);
 }
+}
+
+function changeQty(id,n){
+cart[id]+=n;
+if(cart[id]<=0)delete cart[id];
+updateCart();
+}
+
+function updateCart(){
+document.getElementById("count").innerText=
+Object.values(cart).reduce((a,b)=>a+b,0);
+
+let total=0;
+
+document.getElementById("cartitems").innerHTML=
+Object.keys(cart).map(id=>{
+let p=products.find(x=>String(x.id)===String(id));
+if(!p)return "";
+
+let qty=cart[id];
+total+=p.price*qty;
+
+return `<div class="cartitem">
+${p.name} - ₹${p.price} × ${qty}
+<button onclick="changeQty(${p.id},-1)">−</button>
+<button onclick="changeQty(${p.id},1)">+</button>
+</div>`;
+}).join("")||"Your cart is empty.";
+
+document.getElementById("total").innerText="Total: ₹"+total;
+}
+
+/* SECTION TRANSITIONS */
+
+function showPanel(id){
+hideSections();
+
+let panel=document.getElementById(id);
+panel.style.display="block";
+panel.classList.remove("panel-enter");
+void panel.offsetWidth;
+panel.classList.add("panel-enter");
+panel.scrollIntoView({behavior:"smooth"});
+}
+
+function hideSections(){
+["cart","checkout","admin"].forEach(id=>{
+document.getElementById(id).style.display="none";
+});
+}
+
+function showCart(){
+showPanel("cart");
+updateCart();
+}
+
+function showCheckout(){
+if(!Object.keys(cart).length){
+alert("Your cart is empty!");
+return;
+}
+
+showPanel("checkout");
+}
+
+/* DEMO ORDERS */
+
+function placeOrder(e){
+e.preventDefault();
+
+let items=Object.keys(cart).map(id=>{
+let p=products.find(x=>String(x.id)===String(id));
+return p?{name:p.name,price:p.price,qty:cart[id]}:null;
+}).filter(Boolean);
+
+let total=items.reduce((s,p)=>s+p.price*p.qty,0);
+
+let order={
+id:Date.now(),
+name:document.getElementById("name").value,
+phone:document.getElementById("phone").value,
+address:document.getElementById("address").value,
+items,total,status:"Pending"
+};
+
+let orders=getOrders();
+orders.push(order);
+
+localStorage.setItem("veganitOrdersV4",JSON.stringify(orders));
+
+alert("Demo order placed!");
+cart={};
+updateCart();
+e.target.reset();
+hideSections();
+render();
+}
+
+/* ADMIN DASHBOARD */
+
+function showAdmin(){
+hideSections();
+
+let admin=document.getElementById("admin");
+admin.style.display="block";
+admin.classList.remove("panel-enter");
+void admin.offsetWidth;
+admin.classList.add("panel-enter");
+
+let orders=getOrders();
+
+let sales=orders.filter(o=>o.status!=="Cancelled")
+.reduce((s,o)=>s+o.total,0);
+
+document.getElementById("productCount").innerText=products.length;
+document.getElementById("orderCount").innerText=orders.length;
+document.getElementById("sales").innerText="₹"+sales;
+
+document.getElementById("pending").innerText=
+orders.filter(o=>o.status==="Pending").length;
+
+document.getElementById("manageProducts").innerHTML=
+products.map(p=>`
+<div class="cartitem">
+<b>${p.name}</b> - ₹${p.price}
+<p class="small">${p.cat}</p>
+<p class="small">${p.img?"Image URL saved":"No image URL saved"}</p>
+<button onclick="editProduct(${p.id})">✏️ Edit</button>
+<button class="danger" onclick="deleteProduct(${p.id})">Delete</button>
+</div>
+`).join("")||"No products.";
+
+document.getElementById("orders").innerHTML=
+orders.slice().reverse().map(o=>`
+<div class="order">
+<h3>Demo Order #${o.id}</h3>
+<p>Customer: ${o.name}</p>
+<p>Items: ${o.items.map(i=>i.name+" × "+i.qty).join(", ")}</p>
+<p>Total: ₹${o.total}</p>
+<p>Phone: ${o.phone}</p>
+<p>Address: ${o.address}</p>
+<p>Status: <b>${o.status}</b></p>
+
+<select onchange="updateStatus(${o.id},this.value)">
+<option value="Pending" ${o.status==="Pending"?"selected":""}>Pending</option>
+<option value="Delivered" ${o.status==="Delivered"?"selected":""}>Delivered</option>
+<option value="Cancelled" ${o.status==="Cancelled"?"selected":""}>Cancelled</option>
+</select>
+</div>
+`).join("")||"No orders yet.";
+
+admin.scrollIntoView({behavior:"smooth"});
+}
+
+/* UPDATE ORDER STATUS */
+
+function updateStatus(id,status){
+let orders=getOrders();
+let order=orders.find(o=>String(o.id)===String(id));
+
+if(!order)return;
+
+order.status=status;
+localStorage.setItem("veganitOrdersV4",JSON.stringify(orders));
+
+showAdmin();
+}
+
+/* BACKUP AND RESTORE */
+
+const BACKUP_KEYS=[
+"veganitProductsV3",
+"veganitProductsV4",
+"veganitOrdersV3",
+"veganitOrdersV4"
+];
 
 function downloadBackup(){
-const data={products,orders,createdAt:new Date().toISOString()};
-const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
+let storage={};
+
+BACKUP_KEYS.forEach(key=>{
+let value=localStorage.getItem(key);
+if(value!==null)storage[key]=value;
+});
+
+let backup={
+app:"VEGANIT",
+version:1,
+createdAt:new Date().toISOString(),
+storage:storage
+};
+
+let blob=new Blob(
+[JSON.stringify(backup,null,2)],
+{type:"application/json"}
+);
+
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+
 a.href=url;
-a.download="VEGANIT-backup.json";
+a.download="VEGANIT-Backup.json";
+document.body.appendChild(a);
 a.click();
+a.remove();
+
 URL.revokeObjectURL(url);
 }
 
-function restoreBackup(){
-const file=document.getElementById("restoreFile").files[0];
-if(!file){alert("Choose a backup file.");return;}
+function restoreBackup(event){
+let file=event.target.files[0];
+if(!file)return;
 
-const reader=new FileReader();
-reader.onload=()=>{
+let reader=new FileReader();
+
+reader.onload=function(){
 try{
-const data=JSON.parse(reader.result);
-if(!Array.isArray(data.products)||!Array.isArray(data.orders)){
-throw new Error("Invalid backup");
+let backup=JSON.parse(reader.result);
+
+if(
+backup.app!=="VEGANIT"||
+!backup.storage||
+typeof backup.storage!=="object"
+){
+throw new Error("Invalid VEGANIT backup file.");
 }
-products=data.products;
-orders=data.orders;
-saveProducts();
-saveOrders();
-renderProducts();
-renderAdmin("dashboard");
-alert("Backup restored successfully!");
-}catch(e){
-alert("Invalid backup file.");
+
+for(let key of BACKUP_KEYS){
+if(backup.storage[key]!==undefined){
+let parsed=JSON.parse(backup.storage[key]);
+
+if(!Array.isArray(parsed)){
+throw new Error("Invalid backup data.");
+}
+}
+}
+
+if(!confirm("Restore this backup? Your currently saved data will be replaced.")){
+event.target.value="";
+return;
+}
+
+let previous={};
+
+BACKUP_KEYS.forEach(key=>{
+previous[key]=localStorage.getItem(key);
+});
+
+try{
+BACKUP_KEYS.forEach(key=>{
+if(backup.storage[key]!==undefined){
+localStorage.setItem(key,backup.storage[key]);
+}else{
+localStorage.removeItem(key);
+}
+});
+}catch(error){
+BACKUP_KEYS.forEach(key=>{
+if(previous[key]===null){
+localStorage.removeItem(key);
+}else{
+localStorage.setItem(key,previous[key]);
+}
+});
+throw error;
+}
+
+alert("VEGANIT backup restored successfully!");
+location.reload();
+
+}catch(error){
+alert("Could not restore backup. Please choose a valid VEGANIT backup file.");
+event.target.value="";
 }
 };
+
 reader.readAsText(file);
 }
 
-/* Start website */
-renderCategories();
-renderProducts();
-updateCartCount();
+/* START VEGANIT */
+
+saveProducts();
+setupCategories();
+render();
+updateCart();
 
 </script>
 </body>
