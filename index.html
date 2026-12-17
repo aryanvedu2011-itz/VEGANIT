@@ -815,6 +815,239 @@ render();
 updateCart();
 
 </script>
+
+<style>
+/* VEGANIT NEW FEATURES */
+.new-welcome{
+margin:16px;
+min-height:260px;
+border-radius:22px;
+overflow:hidden;
+position:relative;
+display:flex;
+align-items:center;
+background:linear-gradient(90deg,#123b25dd,#123b2550),
+url("https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200") center/cover;
+color:white;
+}
+.new-welcome-content{padding:30px 22px;max-width:550px}
+.new-welcome h1{font-size:30px;margin-bottom:12px}
+.new-welcome p{line-height:1.6;margin-bottom:15px}
+.new-feature-btn{
+background:#258b43;color:white;border:0;
+padding:12px 16px;border-radius:12px;
+font-weight:bold;margin:4px;cursor:pointer;
+}
+.new-feature-btn:hover{background:#176e32}
+.new-panel{
+display:none;background:white;margin:15px;
+padding:18px;border-radius:18px;
+box-shadow:0 4px 15px #0002;
+}
+.new-panel h2{padding:10px 0}
+.new-panel input,.new-panel textarea{
+width:100%;padding:13px;border:1px solid #ddd;
+border-radius:10px;margin:8px 0;
+}
+.new-result{
+background:#edf5e8;padding:15px;
+border-radius:12px;margin:12px 0;line-height:1.6;
+}
+.recipe-grid{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+.recipe-card{
+background:#f2f7ed;border-radius:14px;
+padding:12px;overflow:hidden;
+}
+.recipe-card img{
+width:100%;height:125px;object-fit:cover;
+border-radius:10px;
+}
+.recipe-card h3{font-size:15px;margin:8px 0}
+.recipe-card p{font-size:13px;line-height:1.5}
+@media(min-width:700px){
+.new-welcome{min-height:340px}
+.new-welcome h1{font-size:42px}
+.recipe-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+
+<!-- WELCOME SECTION -->
+<section class="new-welcome">
+ <div class="new-welcome-content">
+  <h1>Welcome to VEGANIT 🌿</h1>
+  <p>Discover delicious plant-based food, explore new recipes and enjoy a greener lifestyle.</p>
+  <button class="new-feature-btn"
+  onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+  EXPLORE STORE →
+  </button>
+ </div>
+</section>
+
+<!-- VEGANIT AI -->
+<section id="veganitAI" class="new-panel">
+ <h2>✨ VEGANIT AI</h2>
+ <p>Your plant-based food assistant.</p>
+
+ <input id="veganQuestion"
+ placeholder="Ask about vegan food, tofu, milk alternatives...">
+
+ <button class="new-feature-btn" onclick="askVeganitAI()">
+ ASK VEGANIT AI
+ </button>
+
+ <div id="veganAnswer" class="new-result">
+ Hello! 🌱 Ask me anything about plant-based food.
+ </div>
+
+ <button class="new-feature-btn" onclick="closeVeganPanel()">
+ CLOSE
+ </button>
+</section>
+
+<!-- VEGANIT RECIPES -->
+<section id="veganitRecipes" class="new-panel">
+ <h2>🍲 VEGANIT Recipes</h2>
+ <p>Discover delicious plant-based recipes!</p>
+
+ <div class="recipe-grid">
+
+  <div class="recipe-card">
+   <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500" alt="Tofu bowl">
+   <h3>Tofu Bowl</h3>
+   <p>Ingredients: Tofu, vegetables, spices and olive oil.</p>
+   <p>Method: Cook tofu with spices, add vegetables and serve warm.</p>
+  </div>
+
+  <div class="recipe-card">
+   <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500" alt="Vegan salad">
+   <h3>Fresh Vegan Salad</h3>
+   <p>Ingredients: Lettuce, cucumber, tomato and avocado.</p>
+   <p>Method: Chop, mix and season with lemon juice.</p>
+  </div>
+
+  <div class="recipe-card">
+   <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=500" alt="Healthy vegan meal">
+   <h3>Healthy Plant Bowl</h3>
+   <p>Ingredients: Rice, beans, vegetables and herbs.</p>
+   <p>Method: Cook rice and beans, then combine with vegetables.</p>
+  </div>
+
+  <div class="recipe-card">
+   <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500" alt="Spiced tofu">
+   <h3>Masala Tofu</h3>
+   <p>Ingredients: Tofu, tomato, onion and spices.</p>
+   <p>Method: Cook onion and tomato with spices, then add tofu.</p>
+  </div>
+
+  <div class="recipe-card">
+   <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500" alt="Healthy breakfast">
+   <h3>Healthy Breakfast</h3>
+   <p>Ingredients: Oats, plant milk, fruits and nuts.</p>
+   <p>Method: Mix oats with plant milk and top with fruits.</p>
+  </div>
+
+  <div class="recipe-card">
+   <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500" alt="Green salad">
+   <h3>Green Power Salad</h3>
+   <p>Ingredients: Spinach, cucumber, chickpeas and lemon.</p>
+   <p>Method: Mix all ingredients and serve fresh.</p>
+  </div>
+
+ </div>
+
+ <button class="new-feature-btn" onclick="closeVeganPanel()">
+ CLOSE RECIPES
+ </button>
+</section>
+
+<script>
+/* ADD SEPARATE BUTTONS TO EXISTING NAVIGATION */
+
+(function(){
+ const nav=document.querySelector("header nav");
+ if(!nav)return;
+
+ const buttonArea=nav.querySelector("div:not(.logo)");
+ if(!buttonArea)return;
+
+ const aiButton=document.createElement("button");
+ aiButton.className="new-feature-btn";
+ aiButton.innerText="✨ VEGANIT AI";
+ aiButton.onclick=function(){
+  openVeganPanel("veganitAI");
+ };
+
+ const recipeButton=document.createElement("button");
+ recipeButton.className="new-feature-btn";
+ recipeButton.innerText="🍲 VEGANIT Recipes";
+ recipeButton.onclick=function(){
+  openVeganPanel("veganitRecipes");
+ };
+
+ buttonArea.appendChild(aiButton);
+ buttonArea.appendChild(recipeButton);
+
+ const welcome=document.querySelector(".new-welcome");
+ const hero=document.querySelector(".hero");
+ if(welcome&&hero){
+  hero.parentNode.insertBefore(welcome,hero);
+ }
+})();
+
+/* OPEN AND CLOSE NEW SECTIONS */
+
+function openVeganPanel(id){
+ document.getElementById("veganitAI").style.display="none";
+ document.getElementById("veganitRecipes").style.display="none";
+
+ const panel=document.getElementById(id);
+ panel.style.display="block";
+ panel.scrollIntoView({behavior:"smooth"});
+}
+
+function closeVeganPanel(){
+ document.getElementById("veganitAI").style.display="none";
+ document.getElementById("veganitRecipes").style.display="none";
+}
+
+/* VEGANIT AI DEMO RESPONSES */
+
+function askVeganitAI(){
+ const question=document.getElementById("veganQuestion").value.trim().toLowerCase();
+ const answer=document.getElementById("veganAnswer");
+
+ if(!question){
+  answer.innerText="Please type a question first! 🌱";
+  return;
+ }
+
+ let response="I can help you explore plant-based foods, recipes and ingredients! Try asking about tofu, soya milk, almond milk or vegan recipes.";
+
+ if(question.includes("tofu")){
+  response="Tofu is a versatile plant-based food made from soybeans. You can use it in curries, salads, stir-fries and snacks! 🌱";
+ }
+ else if(question.includes("almond milk")){
+  response="Almond milk is a plant-based milk alternative made from almonds. It is available in original, unsweetened, vanilla and chocolate varieties.";
+ }
+ else if(question.includes("soya")||question.includes("soy milk")){
+  response="Soya milk is made from soybeans. You can explore unsweetened, vanilla, chocolate and barista varieties.";
+ }
+ else if(question.includes("oat milk")){
+  response="Oat milk is a plant-based milk made from oats. It is commonly used in smoothies, cereal and coffee.";
+ }
+ else if(question.includes("recipe")||question.includes("cook")){
+  response="Try Masala Tofu! Combine tofu with onion, tomato and spices. Cook together and serve warm. 🍲";
+ }
+ else if(question.includes("vegan")){
+  response="A vegan diet uses plant-based foods such as vegetables, fruits, grains, beans, nuts, seeds and suitable plant-based alternatives. 🌿";
+ }
+
+ answer.innerText=response;
+}
+</script>
 </body>
 </html>
  
