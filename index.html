@@ -12,55 +12,52 @@
 html{scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:#f5f8ef;color:#183c25;overflow-x:hidden}
 
-header{background:#174d2d;color:white;padding:15px;position:sticky;top:0;z-index:100;box-shadow:0 3px 15px #0002;animation:headerDrop .7s}
+header{background:#174d2d;color:white;padding:15px;position:sticky;top:0;z-index:100;box-shadow:0 3px 15px #0002}
 nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.logo{font-size:26px;font-weight:bold;cursor:pointer;user-select:none}
+.logo{font-size:26px;font-weight:bold;cursor:pointer}
 .logo span{display:inline-block;animation:leafSpin 4s infinite}
 button{border:0;border-radius:10px;padding:11px 14px;background:#258b43;color:white;font-weight:bold;cursor:pointer;margin:3px;transition:.25s}
-button:hover{transform:translateY(-3px) scale(1.03);background:#176e32;box-shadow:0 6px 15px #174d2d30}
-button:active{transform:scale(.94)}
+button:hover{transform:translateY(-3px);background:#176e32}
 .search{width:100%;padding:14px;margin-top:13px;border:0;border-radius:10px;font-size:16px}
-.search:focus{outline:none;box-shadow:0 0 0 3px #8fcf83}
 
-.hero{margin:16px;padding:32px 20px;background:linear-gradient(120deg,#dff0c9,#bfe3a8);border-radius:20px;position:relative;overflow:hidden;animation:heroEnter 1s}
-.hero h1{font-size:29px;margin-bottom:12px;animation:fadeUp .8s .2s both}
-.hero p{margin-bottom:15px;line-height:1.5;animation:fadeUp .8s .4s both}
-.hero button{animation:fadeUp .8s .6s both}
-.hero:before,.hero:after{position:absolute;pointer-events:none;opacity:.5;font-size:35px}
-.hero:before{content:"🍃";right:12%;top:15%;animation:floatLeaf 5s infinite}
-.hero:after{content:"🌿";right:35%;bottom:8%;animation:floatLeaf 6s infinite reverse}
+.hero{margin:16px;padding:32px 20px;background:linear-gradient(120deg,#dff0c9,#bfe3a8);border-radius:20px}
+.hero h1{font-size:29px;margin-bottom:12px}
+.hero p{margin-bottom:15px;line-height:1.5}
+
+.welcome{
+margin:16px;min-height:260px;border-radius:22px;
+display:flex;align-items:center;overflow:hidden;color:white;
+background:linear-gradient(90deg,#123b25dd,#123b2550),
+url("https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200") center/cover;
+}
+.welcome-content{padding:30px 22px;max-width:550px}
+.welcome h1{font-size:32px;margin-bottom:12px}
+.welcome p{line-height:1.6;margin-bottom:15px}
 
 h2{padding:18px 16px 10px}
 .categories{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;padding:14px}
-.category-card{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:linear-gradient(145deg,#fff,#e0f1d7);color:#174d2d;border:1px solid #c9dfbd;border-radius:18px;box-shadow:0 5px 13px #174d2d18;padding:13px 8px;margin:0;transition:.3s;animation:cardAppear .6s both;animation-delay:var(--delay,0s)}
-.category-card:hover{transform:translateY(-7px) scale(1.035);box-shadow:0 12px 22px #174d2d30}
-.category-icon{width:43px;height:43px;border-radius:14px;background:#d4ebc9;display:flex;align-items:center;justify-content:center;font-size:26px;transition:.4s}
-.category-card:hover .category-icon{transform:rotate(-12deg) scale(1.18)}
+.category-card{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:linear-gradient(145deg,#fff,#e0f1d7);color:#174d2d;border:1px solid #c9dfbd;border-radius:18px;padding:13px 8px}
+.category-icon{width:43px;height:43px;border-radius:14px;background:#d4ebc9;display:flex;align-items:center;justify-content:center;font-size:26px}
 .category-name{font-size:14px;font-weight:bold;text-align:center}
-.category-card.active{background:linear-gradient(145deg,#258b43,#174d2d);color:white;border-color:#174d2d}
+.category-card.active{background:linear-gradient(145deg,#258b43,#174d2d);color:white}
 .category-card.active .category-icon{background:#ffffff30}
 
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
-.card{background:white;border-radius:16px;padding:11px;box-shadow:0 3px 12px #00000012;overflow:hidden;transition:.3s;animation:productAppear .65s both;animation-delay:var(--delay,0s)}
-.card:hover{transform:translateY(-7px);box-shadow:0 12px 24px #174d2d25}
-.card img{width:100%;height:145px;object-fit:contain;border-radius:10px;background:#f7faf4;transition:.4s}
-.card:hover img{transform:scale(1.06)}
-.placeholder{height:145px;display:flex;align-items:center;justify-content:center;background:#edf5e8;border-radius:10px;font-size:43px;animation:placeholderPulse 3s infinite}
+.card{background:white;border-radius:16px;padding:11px;box-shadow:0 3px 12px #00000012;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-5px)}
+.card img{width:100%;height:145px;object-fit:contain;border-radius:10px;background:#f7faf4}
+.placeholder{height:145px;display:flex;align-items:center;justify-content:center;background:#edf5e8;border-radius:10px;font-size:43px}
 .card h3{font-size:15px;margin:9px 0}
 .card p{font-weight:bold;margin:8px 0;color:#258b43}
 .card button{width:100%;margin:3px 0}
 
 #cart,#checkout,#admin{display:none;padding:15px;background:white;margin:15px;border-radius:15px}
-.panel-enter{animation:panelEnter .5s both}
 input,textarea,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:9px;font-size:14px}
 textarea{min-height:75px}
-.cartitem,.order{padding:13px;border-bottom:1px solid #ddd;margin-bottom:8px;animation:fadeUp .4s both}
-#count{display:inline-block}
-.count-bump{animation:countBump .4s}
+.cartitem,.order{padding:13px;border-bottom:1px solid #ddd;margin-bottom:8px}
 .adminbox{background:#f1f7eb;padding:13px;margin:10px 0;border-radius:12px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}
-.stat{background:#e1efda;padding:18px;border-radius:12px;text-align:center;transition:.3s;animation:cardAppear .6s}
-.stat:hover{transform:translateY(-5px)}
+.stat{background:#e1efda;padding:18px;border-radius:12px;text-align:center}
 .stat strong{font-size:24px;display:block}
 .edit-actions{display:flex;gap:6px;flex-wrap:wrap}
 .danger{background:#c0392b}
@@ -68,68 +65,57 @@ textarea{min-height:75px}
 .small{font-size:12px;color:#666}
 .backupbox{background:#e5f2dc;padding:14px;border:1px solid #b8d5a9;border-radius:12px;margin:10px 0}
 .backupbox button{width:100%;margin:6px 0}
-footer{text-align:center;background:#174d2d;color:white;padding:24px;margin-top:25px}
-footer h2{animation:logoAppear 1s}
 
-@keyframes headerDrop{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes logoAppear{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
-@keyframes leafSpin{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg)}}
-@keyframes heroEnter{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes floatLeaf{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(20deg)}}
-@keyframes cardAppear{from{opacity:0;transform:translateY(25px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes productAppear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@keyframes placeholderPulse{0%,100%{background:#edf5e8}50%{background:#dcebd3}}
-@keyframes countBump{0%{transform:scale(1)}50%{transform:scale(1.7);color:#b8f5a8}100%{transform:scale(1)}}
-@keyframes panelEnter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.new-panel{display:none;background:white;margin:15px;padding:18px;border-radius:18px;box-shadow:0 4px 15px #0002}
+.new-panel h2{padding:10px 0}
+.new-result{background:#edf5e8;padding:15px;border-radius:12px;margin:12px 0;line-height:1.6}
+.recipe-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.recipe-card{background:#f2f7ed;border-radius:14px;padding:12px;overflow:hidden}
+.recipe-card img{width:100%;height:125px;object-fit:cover;border-radius:10px}
+.recipe-card h3{font-size:15px;margin:8px 0}
+.recipe-card p{font-size:13px;line-height:1.5;margin:5px 0}
 
-/* FLYING PRODUCT */
-.fly-product{position:fixed;z-index:9999;width:65px;height:65px;object-fit:contain;border-radius:12px;pointer-events:none;transition:all .7s cubic-bezier(.2,.8,.3,1);filter:drop-shadow(0 5px 8px #0004)}
-.cart-fill{animation:cartFill .55s ease}
-@keyframes cartFill{0%{transform:scale(1)}35%{transform:scale(1.35) rotate(-10deg)}70%{transform:scale(.9) rotate(8deg)}100%{transform:scale(1)}}
-
-/* REMOVE ITEM */
-.cartitem.removing{animation:removeItem .4s forwards}
-@keyframes removeItem{to{opacity:0;transform:translateX(100px) scale(.8);height:0;padding:0;margin:0}}
-
-/* FALLING LEAVES */
-.leaf-container{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
-.falling-leaf{position:absolute;top:-50px;animation:leafFall linear forwards;opacity:.75}
-@keyframes leafFall{0%{transform:translateY(-50px) rotate(0deg);opacity:0}10%{opacity:.8}100%{transform:translateY(110vh) rotate(650deg);opacity:0}}
-
-/* ORDER CELEBRATION */
-#celebration{display:none;position:fixed;inset:0;z-index:10000;background:#174d2deF;align-items:center;justify-content:center;text-align:center;color:white;padding:20px}
-.success-box{background:white;color:#174d2d;border-radius:22px;padding:35px 20px;max-width:350px;width:100%;animation:successPop .6s both}
+#celebration{display:none;position:fixed;inset:0;z-index:10000;background:#174d2def;align-items:center;justify-content:center;text-align:center;color:white;padding:20px}
+.success-box{background:white;color:#174d2d;border-radius:22px;padding:35px 20px;max-width:350px;width:100%}
 .success-box h1{font-size:55px;margin-bottom:15px}
-@keyframes successPop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
-.confetti{position:fixed;top:-15px;width:10px;height:15px;animation:confettiFall 2.5s linear forwards;pointer-events:none}
-@keyframes confettiFall{to{transform:translateY(110vh) rotate(800deg);opacity:0}}
 
+footer{text-align:center;background:#174d2d;color:white;padding:24px;margin-top:25px}
+footer h2{padding:10px}
+
+@keyframes leafSpin{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg)}}
 @media(min-width:700px){
 .categories{grid-template-columns:repeat(4,1fr)}
 .products{grid-template-columns:repeat(4,1fr)}
 .hero{padding:55px 35px}
 .hero h1{font-size:38px}
-}
-@media(prefers-reduced-motion:reduce){
-*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+.welcome{min-height:340px}
+.welcome h1{font-size:42px}
+.recipe-grid{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
 
 <body>
 
-<div class="leaf-container" id="leafContainer"></div>
-
 <header>
 <nav>
-<div class="logo" id="logo" onclick="logoTap()"><span>🌿</span> VEGANIT</div>
+<div class="logo" onclick="logoTap()"><span>🌿</span> VEGANIT</div>
 <div>
 <button onclick="showCart()" id="cartButton">🛒 Cart (<span id="count">0</span>)</button>
+<button onclick="openVeganPanel('veganitAI')">✨ VEGANIT AI</button>
+<button onclick="openVeganPanel('veganitRecipes')">🍲 VEGANIT Recipes</button>
 </div>
 </nav>
 <input class="search" id="search" placeholder="Search products..." oninput="render()">
 </header>
+
+<section class="welcome">
+<div class="welcome-content">
+<h1>Welcome to VEGANIT 🌿</h1>
+<p>Discover delicious plant-based food, explore new recipes and enjoy a greener lifestyle.</p>
+<button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">EXPLORE STORE →</button>
+</div>
+</section>
 
 <section class="hero">
 <h1>Plants. Delivered Fresh. 🌱</h1>
@@ -155,7 +141,7 @@ footer h2{animation:logoAppear 1s}
 <h2>Delivery Details</h2>
 <form onsubmit="placeOrder(event)">
 <input id="name" placeholder="Customer Name" required>
-<input id="phone" placeholder="Phone Number" required>
+<input id="phone" type="tel" placeholder="Phone Number" required>
 <textarea id="address" placeholder="Address" required></textarea>
 <button type="submit">PLACE ORDER</button>
 </form>
@@ -163,6 +149,7 @@ footer h2{animation:logoAppear 1s}
 
 <section id="admin">
 <h2>🌿 VEGANIT Admin Dashboard</h2>
+
 <div class="stats">
 <div class="stat"><strong id="productCount">0</strong>Products</div>
 <div class="stat"><strong id="orderCount">0</strong>Orders</div>
@@ -174,14 +161,10 @@ footer h2{animation:logoAppear 1s}
 <h3>💾 Backup & Restore</h3>
 <div class="backupbox">
 <p><b>Download your backup</b></p>
-<p class="small">Save your products, image URLs, categories, prices and orders.</p>
 <button type="button" onclick="downloadBackup()">⬇️ DOWNLOAD BACKUP</button>
-<hr style="margin:12px 0;border:0;border-top:1px solid #b8d5a9">
 <p><b>Restore your backup</b></p>
-<p class="small">Choose a VEGANIT backup JSON file.</p>
-<input type="file" id="backupFile" accept=".json,application/json" onchange="restoreBackup(event)">
+<input type="file" id="backupFile" accept=".json" onchange="restoreBackup(event)">
 </div>
-<p class="small">Keep your downloaded backup file safe. Restoring replaces the saved data in the matching storage keys.</p>
 </div>
 
 <div class="adminbox">
@@ -189,8 +172,8 @@ footer h2{animation:logoAppear 1s}
 <form id="productForm" onsubmit="saveProduct(event)">
 <input id="pname" placeholder="Product Name" required>
 <input id="pprice" type="number" min="1" placeholder="Price in ₹" required>
-<select id="pcat" required><option value="">Select Product Category</option></select>
-<input id="pimg" type="url" placeholder="Direct Image URL">
+<select id="pcat" required></select>
+<input id="pimg" type="url" placeholder="Direct Public Image URL">
 <div class="edit-actions">
 <button type="submit" id="saveButton">ADD PRODUCT</button>
 <button type="button" class="gray" id="cancelEdit" onclick="cancelEdit()" style="display:none">CANCEL EDIT</button>
@@ -207,7 +190,68 @@ footer h2{animation:logoAppear 1s}
 <h3>🛍️ Orders</h3>
 <div id="orders"></div>
 </div>
+
 <button class="gray" onclick="hideSections()">Back to Store</button>
+</section>
+
+<section id="veganitAI" class="new-panel">
+<h2>✨ VEGANIT AI</h2>
+<p>Your plant-based food assistant.</p>
+<input id="veganQuestion" placeholder="Ask about vegan food, tofu, milk alternatives...">
+<button onclick="askVeganitAI()">ASK VEGANIT AI</button>
+<div id="veganAnswer" class="new-result">Hello! 🌱 Ask me anything about plant-based food.</div>
+<button class="gray" onclick="closeVeganPanel()">CLOSE</button>
+</section>
+
+<section id="veganitRecipes" class="new-panel">
+<h2>🍲 VEGANIT Recipes</h2>
+<p>Discover delicious plant-based recipes!</p>
+<div class="recipe-grid">
+
+<div class="recipe-card">
+<img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500" alt="Tofu bowl">
+<h3>Tofu Bowl</h3>
+<p>Ingredients: Tofu, vegetables, spices and olive oil.</p>
+<p>Method: Cook tofu with spices, add vegetables and serve warm.</p>
+</div>
+
+<div class="recipe-card">
+<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500" alt="Vegan salad">
+<h3>Fresh Vegan Salad</h3>
+<p>Ingredients: Lettuce, cucumber, tomato and avocado.</p>
+<p>Method: Chop, mix and season with lemon juice.</p>
+</div>
+
+<div class="recipe-card">
+<img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=500" alt="Healthy vegan meal">
+<h3>Healthy Plant Bowl</h3>
+<p>Ingredients: Rice, beans, vegetables and herbs.</p>
+<p>Method: Cook rice and beans, then combine with vegetables.</p>
+</div>
+
+<div class="recipe-card">
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500" alt="Masala tofu">
+<h3>Masala Tofu</h3>
+<p>Ingredients: Tofu, tomato, onion and spices.</p>
+<p>Method: Cook onion and tomato with spices, then add tofu.</p>
+</div>
+
+<div class="recipe-card">
+<img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500" alt="Healthy breakfast">
+<h3>Healthy Breakfast</h3>
+<p>Ingredients: Oats, plant milk, fruits and nuts.</p>
+<p>Method: Mix oats with plant milk and top with fruits.</p>
+</div>
+
+<div class="recipe-card">
+<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500" alt="Green salad">
+<h3>Green Power Salad</h3>
+<p>Ingredients: Spinach, cucumber, chickpeas and lemon.</p>
+<p>Method: Mix all ingredients and serve fresh.</p>
+</div>
+
+</div>
+<button class="gray" onclick="closeVeganPanel()">CLOSE RECIPES</button>
 </section>
 
 <div id="celebration">
@@ -244,7 +288,31 @@ const categoryIcons={
 "Coconut Milk":"🥥","Cashew Milk":"🥛"
 };
 
-/* ORIGINAL PRODUCTS - UNCHANGED */
+/* PUBLIC PRODUCT IMAGE LINKS */
+
+const productImages={
+"Plain Tofu":"https://images.unsplash.com/photo-1547592180-85f173990554?w=600",
+"Firm Tofu":"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
+"Silken Tofu":"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600",
+"Smoked Tofu":"https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600",
+"Peri Peri Tofu":"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
+"Masala Tofu":"https://images.unsplash.com/photo-1547592180-85f173990554?w=600",
+"Tofu Nuggets":"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600",
+"Organic Tofu":"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
+"Marinated Tofu":"https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600",
+"Original Almond Milk":"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600",
+"Unsweetened Almond Milk":"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600",
+"Vanilla Almond Milk":"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600",
+"Chocolate Almond Milk":"https://images.unsplash.com/photo-1542990253-0b8be4b0a7a4?w=600",
+"Barista Almond Milk":"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600",
+"Almond Milk Protein":"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600"
+};
+
+function imageForProduct(p){
+return p.img || productImages[p.name] || "";
+}
+
+/* DEFAULT PRODUCTS */
 
 const defaultProducts=[
 {id:1,name:"Plain Tofu",price:90,cat:"Tofu",img:""},
@@ -273,19 +341,22 @@ catch(e){return null}
 
 const oldProducts=readSaved("veganitProductsV3");
 const newProducts=readSaved("veganitProductsV4");
+
 let products;
 
 if(Array.isArray(newProducts)){
-products=newProducts.map(p=>{
-let old=Array.isArray(oldProducts)?oldProducts.find(x=>String(x.name).toLowerCase()===String(p.name).toLowerCase()):null;
-return {...p,img:p.img||(old&&old.img)||""};
-});
-}else if(Array.isArray(oldProducts)){products=oldProducts}
-else{products=defaultProducts}
-
-let cart={};
-let selectedCategory="All";
-let editingId=null;
+products=newProducts.map(p=>({
+...p,
+img:p.img||productImages[p.name]||""
+}));
+}else if(Array.isArray(oldProducts)){
+products=oldProducts.map(p=>({
+...p,
+img:p.img||productImages[p.name]||""
+}));
+}else{
+products=defaultProducts.map(p=>({...p}));
+}
 
 function saveProducts(){
 localStorage.setItem("veganitProductsV4",JSON.stringify(products));
@@ -297,7 +368,11 @@ let old=readSaved("veganitOrdersV3");
 return Array.isArray(current)?current:(Array.isArray(old)?old:[]);
 }
 
-/* 5-TAP ADMIN */
+let cart={};
+let selectedCategory="All";
+let editingId=null;
+
+/* ADMIN ACCESS */
 
 let logoClicks=0;
 let logoTimer;
@@ -316,16 +391,16 @@ showAdmin();
 alert("Incorrect password!");
 }
 }else{
-logoTimer=setTimeout(()=>{logoClicks=0},1800);
+logoTimer=setTimeout(()=>logoClicks=0,1800);
 }
 }
 
-/* CATEGORY DISPLAY */
+/* CATEGORIES */
 
 function setupCategories(){
 document.getElementById("categories").innerHTML=
-["All",...categories].map((c,i)=>`
-<button class="category-card ${selectedCategory===c?'active':''}" style="--delay:${Math.min(i*.045,.6)}s" onclick="filterCategory('${c}')">
+["All",...categories].map(c=>`
+<button class="category-card ${selectedCategory===c?'active':''}" onclick="filterCategory('${c}')">
 <span class="category-icon">${categoryIcons[c]}</span>
 <span class="category-name">${c==="All"?"All Products":c}</span>
 </button>`).join("");
@@ -335,7 +410,7 @@ document.getElementById("pcat").innerHTML=
 categories.map(c=>`<option value="${c}">${c}</option>`).join("");
 }
 
-/* IMAGES */
+/* IMAGE FALLBACK */
 
 function imageFailed(img){
 img.outerHTML='<div class="placeholder">🌿</div>';
@@ -352,18 +427,22 @@ String(p.name).toLowerCase().includes(q)
 );
 
 document.getElementById("products").innerHTML=
-filtered.map((p,i)=>`
-<div class="card" style="--delay:${Math.min(i*.06,.6)}s">
-${p.img?`<img src="${p.img}" alt="${p.name}" onerror="imageFailed(this)">`:`<div class="placeholder">🌿</div>`}
+filtered.map(p=>{
+let img=imageForProduct(p);
+
+return `
+<div class="card">
+${img?
+`<img src="${img}" alt="${p.name}" loading="lazy" referrerpolicy="no-referrer" onerror="imageFailed(this)">`:
+`<div class="placeholder">🌿</div>`}
 <h3>${p.name}</h3>
 <p>₹${p.price}</p>
-<button onclick="addToCart(${p.id},this)">ADD TO CART +</button>
-</div>`).join("")||"No products in this category yet.";
+<button onclick="addToCart(${p.id})">ADD TO CART +</button>
+</div>`;
+}).join("")||"No products in this category yet.";
 
 setupCategories();
 }
-
-/* CATEGORY FILTER */
 
 function filterCategory(c){
 selectedCategory=c;
@@ -371,7 +450,7 @@ render();
 document.getElementById("shop").scrollIntoView({behavior:"smooth"});
 }
 
-/* ADD AND EDIT PRODUCTS */
+/* ADD / EDIT PRODUCTS */
 
 function saveProduct(e){
 e.preventDefault();
@@ -382,18 +461,21 @@ let cat=document.getElementById("pcat").value;
 let img=document.getElementById("pimg").value.trim();
 
 if(!name||price<=0||!categories.includes(cat)){
-alert("Please enter valid product details.");
+alert("Please enter valid details.");
 return;
 }
 
 if(editingId!==null){
 let p=products.find(x=>String(x.id)===String(editingId));
 if(!p)return;
-p.name=name;p.price=price;p.cat=cat;p.img=img;
-alert("Product updated successfully!");
+p.name=name;
+p.price=price;
+p.cat=cat;
+p.img=img;
+alert("Product updated!");
 }else{
 products.push({id:Date.now(),name,price,cat,img});
-alert("Product added successfully!");
+alert("Product added!");
 }
 
 saveProducts();
@@ -434,90 +516,18 @@ render();
 showAdmin();
 }
 
-/* FLYING PRODUCT ANIMATION */
+/* CART */
 
-function flyToCart(button){
-let card=button.closest(".card");
-let source=card.querySelector("img")||card.querySelector(".placeholder");
-let cartButton=document.getElementById("cartButton");
-
-let start=source.getBoundingClientRect();
-let end=cartButton.getBoundingClientRect();
-
-let fly=document.createElement("img");
-fly.src=source.tagName==="IMG"?source.src:"";
-fly.className="fly-product";
-
-if(!fly.src){
-fly.style.background="#d4ebc9";
-fly.style.fontSize="35px";
-fly.alt="🌿";
-}
-
-fly.style.left=start.left+"px";
-fly.style.top=start.top+"px";
-fly.style.width=start.width+"px";
-fly.style.height=start.height+"px";
-
-document.body.appendChild(fly);
-
-requestAnimationFrame(()=>{
-fly.style.left=(end.left+end.width/2-20)+"px";
-fly.style.top=(end.top+end.height/2-20)+"px";
-fly.style.width="35px";
-fly.style.height="35px";
-fly.style.opacity="0.2";
-fly.style.transform="rotate(360deg) scale(.3)";
-});
-
-setTimeout(()=>fly.remove(),750);
-}
-
-/* CART ANIMATIONS */
-
-function addToCart(id,button){
-flyToCart(button);
-
+function addToCart(id){
 cart[id]=(cart[id]||0)+1;
 updateCart();
 
 let count=document.getElementById("count");
-count.classList.remove("count-bump");
-void count.offsetWidth;
-count.classList.add("count-bump");
-
-let basket=document.getElementById("cartButton");
-basket.classList.remove("cart-fill");
-void basket.offsetWidth;
-basket.classList.add("cart-fill");
-
-if(button){
-let originalText=button.innerText;
-button.innerText="✓ ADDED!";
-button.classList.add("added");
-
-setTimeout(()=>{
-button.innerText=originalText;
-button.classList.remove("added");
-},900);
+count.style.transform="scale(1.5)";
+setTimeout(()=>count.style.transform="",300);
 }
-}
-
-/* REMOVE CART ITEM WITH ANIMATION */
 
 function changeQty(id,n){
-if(n<0&&cart[id]===1){
-let item=document.getElementById("cartitem-"+id);
-if(item){
-item.classList.add("removing");
-setTimeout(()=>{
-delete cart[id];
-updateCart();
-},400);
-return;
-}
-}
-
 cart[id]+=n;
 if(cart[id]<=0)delete cart[id];
 updateCart();
@@ -537,33 +547,28 @@ if(!p)return "";
 let qty=cart[id];
 total+=p.price*qty;
 
-return `<div class="cartitem" id="cartitem-${id}">
+return `<div class="cartitem">
 ${p.name} - ₹${p.price} × ${qty}
 <button onclick="changeQty(${p.id},-1)">−</button>
 <button onclick="changeQty(${p.id},1)">+</button>
 </div>`;
-}).join("")||"Your  cart is empty.";
+}).join("")||"Your cart is empty.";
 
 document.getElementById("total").innerText="Total: ₹"+total;
 }
 
+/* PANELS */
 
-/* SECTION TRANSITIONS */
+function hideSections(){
+["cart","checkout","admin","veganitAI","veganitRecipes"].forEach(id=>{
+document.getElementById(id).style.display="none";
+});
+}
 
 function showPanel(id){
 hideSections();
-let panel=document.getElementById(id);
-panel.style.display="block";
-panel.classList.remove("panel-enter");
-void panel.offsetWidth;
-panel.classList.add("panel-enter");
-panel.scrollIntoView({behavior:"smooth"});
-}
-
-function hideSections(){
-["cart","checkout","admin"].forEach(id=>{
-document.getElementById(id).style.display="none";
-});
+document.getElementById(id).style.display="block";
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
 function showCart(){
@@ -579,28 +584,12 @@ return;
 showPanel("checkout");
 }
 
-/* ORDER CELEBRATION */
-
-function celebrateOrder(){
-let area=document.getElementById("celebration");
-area.style.display="flex";
-
-for(let i=0;i<65;i++){
-let c=document.createElement("div");
-c.className="confetti";
-c.style.left=Math.random()*100+"vw";
-c.style.background=["#8bd66e","#f5d76e","#ffffff","#258b43","#b8e6a4"][i%5];
-c.style.animationDelay=Math.random()*.8+"s";
-c.style.borderRadius=Math.random()>.5?"50%":"2px";
-area.appendChild(c);
-setTimeout(()=>c.remove(),3500);
-}
+function openVeganPanel(id){
+showPanel(id);
 }
 
-function closeCelebration(){
-document.getElementById("celebration").style.display="none";
+function closeVeganPanel(){
 hideSections();
-render();
 }
 
 /* PLACE ORDER */
@@ -631,7 +620,12 @@ cart={};
 updateCart();
 e.target.reset();
 hideSections();
-celebrateOrder();
+document.getElementById("celebration").style.display="flex";
+}
+
+function closeCelebration(){
+document.getElementById("celebration").style.display="none";
+render();
 }
 
 /* ADMIN DASHBOARD */
@@ -641,9 +635,6 @@ hideSections();
 
 let admin=document.getElementById("admin");
 admin.style.display="block";
-admin.classList.remove("panel-enter");
-void admin.offsetWidth;
-admin.classList.add("panel-enter");
 
 let orders=getOrders();
 let sales=orders.filter(o=>o.status!=="Cancelled").reduce((s,o)=>s+o.total,0);
@@ -658,7 +649,7 @@ products.map(p=>`
 <div class="cartitem">
 <b>${p.name}</b> - ₹${p.price}
 <p class="small">${p.cat}</p>
-<p class="small">${p.img?"Image URL saved":"No image URL saved"}</p>
+<p class="small">${imageForProduct(p)?"Image URL saved":"No image URL saved"}</p>
 <button onclick="editProduct(${p.id})">✏️ Edit</button>
 <button class="danger" onclick="deleteProduct(${p.id})">Delete</button>
 </div>`).join("")||"No products.";
@@ -680,10 +671,7 @@ orders.slice().reverse().map(o=>`
 </select>
 </div>`).join("")||"No orders yet.";
 
-admin.scrollIntoView({behavior:"smooth"});
-}
-
-/* UPDATE ORDER STATUS */
+admin.scrollIntoView({behavior:"smooth"});}
 
 function updateStatus(id,status){
 let orders=getOrders();
@@ -722,12 +710,9 @@ storage
 let blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
 let url=URL.createObjectURL(blob);
 let a=document.createElement("a");
-
 a.href=url;
 a.download="VEGANIT-Backup.json";
-document.body.appendChild(a);
 a.click();
-a.remove();
 URL.revokeObjectURL(url);
 }
 
@@ -741,27 +726,12 @@ reader.onload=function(){
 try{
 let backup=JSON.parse(reader.result);
 
-if(backup.app!=="VEGANIT"||!backup.storage||typeof backup.storage!=="object"){
-throw new Error("Invalid backup.");
+if(backup.app!=="VEGANIT"||!backup.storage){
+throw new Error("Invalid backup");
 }
 
-for(let key of BACKUP_KEYS){
-if(backup.storage[key]!==undefined){
-if(!Array.isArray(JSON.parse(backup.storage[key]))){
-throw new Error("Invalid backup data.");
-}
-}
-}
+if(!confirm("Restore this backup?"))return;
 
-if(!confirm("Restore this backup? Your currently saved data will be replaced.")){
-event.target.value="";
-return;
-}
-
-let previous={};
-BACKUP_KEYS.forEach(key=>previous[key]=localStorage.getItem(key));
-
-try{
 BACKUP_KEYS.forEach(key=>{
 if(backup.storage[key]!==undefined){
 localStorage.setItem(key,backup.storage[key]);
@@ -769,43 +739,47 @@ localStorage.setItem(key,backup.storage[key]);
 localStorage.removeItem(key);
 }
 });
-}catch(error){
-BACKUP_KEYS.forEach(key=>{
-if(previous[key]===null)localStorage.removeItem(key);
-else localStorage.setItem(key,previous[key]);
-});
-throw error;
-}
 
-alert("VEGANIT backup restored successfully!");
+alert("Backup restored!");
 location.reload();
 
-}catch(error){
-alert("Could not restore backup. Please choose a valid VEGANIT backup file.");
-event.target.value="";
+}catch(e){
+alert("Invalid backup file.");
 }
 };
 
 reader.readAsText(file);
 }
 
-/* FALLING LEAVES */
+/* VEGANIT AI */
 
-function createLeaf(){
-let container=document.getElementById("leafContainer");
-let leaf=document.createElement("div");
+function askVeganitAI(){
+const question=document.getElementById("veganQuestion").value.trim().toLowerCase();
+const answer=document.getElementById("veganAnswer");
 
-leaf.className="falling-leaf";
-leaf.innerText=["🍃","🌿","🍀"][Math.floor(Math.random()*3)];
-leaf.style.left=Math.random()*100+"vw";
-leaf.style.fontSize=(15+Math.random()*15)+"px";
-leaf.style.animationDuration=(5+Math.random()*6)+"s";
-
-container.appendChild(leaf);
-setTimeout(()=>leaf.remove(),12000);
+if(!question){
+answer.innerText="Please type a question first! 🌱";
+return;
 }
 
-setInterval(createLeaf,1100);
+let response="I can help you explore plant-based foods, recipes and ingredients! Try asking about tofu, soya milk, almond milk or vegan recipes.";
+
+if(question.includes("tofu")){
+response="Tofu is a versatile plant-based food made from soybeans. You can use it in curries, salads, stir-fries and snacks! 🌱";
+}else if(question.includes("almond milk")){
+response="Almond milk is a plant-based milk alternative made from almonds. It comes in original, unsweetened, vanilla and chocolate varieties.";
+}else if(question.includes("soya")||question.includes("soy milk")){
+response="Soya milk is made from soybeans. You can explore unsweetened, vanilla, chocolate and barista varieties.";
+}else if(question.includes("oat milk")){
+response="Oat milk is made from oats. It is commonly used in smoothies, cereal and coffee.";
+}else if(question.includes("recipe")||question.includes("cook")){
+response="Try Masala Tofu! Combine tofu with onion, tomato and spices. Cook together and serve warm. 🍲";
+}else if(question.includes("vegan")){
+response="A vegan diet uses plant-based foods such as vegetables, fruits, grains, beans, nuts, seeds and suitable plant-based alternatives. 🌿";
+}
+
+answer.innerText=response;
+}
 
 /* START VEGANIT */
 
@@ -815,239 +789,5 @@ render();
 updateCart();
 
 </script>
-
-<style>
-/* VEGANIT NEW FEATURES */
-.new-welcome{
-margin:16px;
-min-height:260px;
-border-radius:22px;
-overflow:hidden;
-position:relative;
-display:flex;
-align-items:center;
-background:linear-gradient(90deg,#123b25dd,#123b2550),
-url("https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200") center/cover;
-color:white;
-}
-.new-welcome-content{padding:30px 22px;max-width:550px}
-.new-welcome h1{font-size:30px;margin-bottom:12px}
-.new-welcome p{line-height:1.6;margin-bottom:15px}
-.new-feature-btn{
-background:#258b43;color:white;border:0;
-padding:12px 16px;border-radius:12px;
-font-weight:bold;margin:4px;cursor:pointer;
-}
-.new-feature-btn:hover{background:#176e32}
-.new-panel{
-display:none;background:white;margin:15px;
-padding:18px;border-radius:18px;
-box-shadow:0 4px 15px #0002;
-}
-.new-panel h2{padding:10px 0}
-.new-panel input,.new-panel textarea{
-width:100%;padding:13px;border:1px solid #ddd;
-border-radius:10px;margin:8px 0;
-}
-.new-result{
-background:#edf5e8;padding:15px;
-border-radius:12px;margin:12px 0;line-height:1.6;
-}
-.recipe-grid{
-display:grid;grid-template-columns:repeat(2,1fr);
-gap:12px;
-}
-.recipe-card{
-background:#f2f7ed;border-radius:14px;
-padding:12px;overflow:hidden;
-}
-.recipe-card img{
-width:100%;height:125px;object-fit:cover;
-border-radius:10px;
-}
-.recipe-card h3{font-size:15px;margin:8px 0}
-.recipe-card p{font-size:13px;line-height:1.5}
-@media(min-width:700px){
-.new-welcome{min-height:340px}
-.new-welcome h1{font-size:42px}
-.recipe-grid{grid-template-columns:repeat(3,1fr)}
-}
-</style>
-
-<!-- WELCOME SECTION -->
-<section class="new-welcome">
- <div class="new-welcome-content">
-  <h1>Welcome to VEGANIT 🌿</h1>
-  <p>Discover delicious plant-based food, explore new recipes and enjoy a greener lifestyle.</p>
-  <button class="new-feature-btn"
-  onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
-  EXPLORE STORE →
-  </button>
- </div>
-</section>
-
-<!-- VEGANIT AI -->
-<section id="veganitAI" class="new-panel">
- <h2>✨ VEGANIT AI</h2>
- <p>Your plant-based food assistant.</p>
-
- <input id="veganQuestion"
- placeholder="Ask about vegan food, tofu, milk alternatives...">
-
- <button class="new-feature-btn" onclick="askVeganitAI()">
- ASK VEGANIT AI
- </button>
-
- <div id="veganAnswer" class="new-result">
- Hello! 🌱 Ask me anything about plant-based food.
- </div>
-
- <button class="new-feature-btn" onclick="closeVeganPanel()">
- CLOSE
- </button>
-</section>
-
-<!-- VEGANIT RECIPES -->
-<section id="veganitRecipes" class="new-panel">
- <h2>🍲 VEGANIT Recipes</h2>
- <p>Discover delicious plant-based recipes!</p>
-
- <div class="recipe-grid">
-
-  <div class="recipe-card">
-   <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500" alt="Tofu bowl">
-   <h3>Tofu Bowl</h3>
-   <p>Ingredients: Tofu, vegetables, spices and olive oil.</p>
-   <p>Method: Cook tofu with spices, add vegetables and serve warm.</p>
-  </div>
-
-  <div class="recipe-card">
-   <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500" alt="Vegan salad">
-   <h3>Fresh Vegan Salad</h3>
-   <p>Ingredients: Lettuce, cucumber, tomato and avocado.</p>
-   <p>Method: Chop, mix and season with lemon juice.</p>
-  </div>
-
-  <div class="recipe-card">
-   <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=500" alt="Healthy vegan meal">
-   <h3>Healthy Plant Bowl</h3>
-   <p>Ingredients: Rice, beans, vegetables and herbs.</p>
-   <p>Method: Cook rice and beans, then combine with vegetables.</p>
-  </div>
-
-  <div class="recipe-card">
-   <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500" alt="Spiced tofu">
-   <h3>Masala Tofu</h3>
-   <p>Ingredients: Tofu, tomato, onion and spices.</p>
-   <p>Method: Cook onion and tomato with spices, then add tofu.</p>
-  </div>
-
-  <div class="recipe-card">
-   <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500" alt="Healthy breakfast">
-   <h3>Healthy Breakfast</h3>
-   <p>Ingredients: Oats, plant milk, fruits and nuts.</p>
-   <p>Method: Mix oats with plant milk and top with fruits.</p>
-  </div>
-
-  <div class="recipe-card">
-   <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500" alt="Green salad">
-   <h3>Green Power Salad</h3>
-   <p>Ingredients: Spinach, cucumber, chickpeas and lemon.</p>
-   <p>Method: Mix all ingredients and serve fresh.</p>
-  </div>
-
- </div>
-
- <button class="new-feature-btn" onclick="closeVeganPanel()">
- CLOSE RECIPES
- </button>
-</section>
-
-<script>
-/* ADD SEPARATE BUTTONS TO EXISTING NAVIGATION */
-
-(function(){
- const nav=document.querySelector("header nav");
- if(!nav)return;
-
- const buttonArea=nav.querySelector("div:not(.logo)");
- if(!buttonArea)return;
-
- const aiButton=document.createElement("button");
- aiButton.className="new-feature-btn";
- aiButton.innerText="✨ VEGANIT AI";
- aiButton.onclick=function(){
-  openVeganPanel("veganitAI");
- };
-
- const recipeButton=document.createElement("button");
- recipeButton.className="new-feature-btn";
- recipeButton.innerText="🍲 VEGANIT Recipes";
- recipeButton.onclick=function(){
-  openVeganPanel("veganitRecipes");
- };
-
- buttonArea.appendChild(aiButton);
- buttonArea.appendChild(recipeButton);
-
- const welcome=document.querySelector(".new-welcome");
- const hero=document.querySelector(".hero");
- if(welcome&&hero){
-  hero.parentNode.insertBefore(welcome,hero);
- }
-})();
-
-/* OPEN AND CLOSE NEW SECTIONS */
-
-function openVeganPanel(id){
- document.getElementById("veganitAI").style.display="none";
- document.getElementById("veganitRecipes").style.display="none";
-
- const panel=document.getElementById(id);
- panel.style.display="block";
- panel.scrollIntoView({behavior:"smooth"});
-}
-
-function closeVeganPanel(){
- document.getElementById("veganitAI").style.display="none";
- document.getElementById("veganitRecipes").style.display="none";
-}
-
-/* VEGANIT AI DEMO RESPONSES */
-
-function askVeganitAI(){
- const question=document.getElementById("veganQuestion").value.trim().toLowerCase();
- const answer=document.getElementById("veganAnswer");
-
- if(!question){
-  answer.innerText="Please type a question first! 🌱";
-  return;
- }
-
- let response="I can help you explore plant-based foods, recipes and ingredients! Try asking about tofu, soya milk, almond milk or vegan recipes.";
-
- if(question.includes("tofu")){
-  response="Tofu is a versatile plant-based food made from soybeans. You can use it in curries, salads, stir-fries and snacks! 🌱";
- }
- else if(question.includes("almond milk")){
-  response="Almond milk is a plant-based milk alternative made from almonds. It is available in original, unsweetened, vanilla and chocolate varieties.";
- }
- else if(question.includes("soya")||question.includes("soy milk")){
-  response="Soya milk is made from soybeans. You can explore unsweetened, vanilla, chocolate and barista varieties.";
- }
- else if(question.includes("oat milk")){
-  response="Oat milk is a plant-based milk made from oats. It is commonly used in smoothies, cereal and coffee.";
- }
- else if(question.includes("recipe")||question.includes("cook")){
-  response="Try Masala Tofu! Combine tofu with onion, tomato and spices. Cook together and serve warm. 🍲";
- }
- else if(question.includes("vegan")){
-  response="A vegan diet uses plant-based foods such as vegetables, fruits, grains, beans, nuts, seeds and suitable plant-based alternatives. 🌿";
- }
-
- answer.innerText=response;
-}
-</script>
 </body>
 </html>
- 
