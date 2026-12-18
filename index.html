@@ -502,5 +502,44 @@ answer.innerText=response;
 /* START VEGANIT */
 saveProducts();setupCategories();render();updateCart();
 </script>
+
+<div id="veganit-nature-effects"></div>
+
+<script>
+/* Falling leaves */
+(function () {
+  const area = document.getElementById(
+    "veganit-nature-effects"
+  );
+
+  if (!area) return;
+
+  const leaves = ["🍃","🌿","🍂"];
+
+  for (let i = 0; i < 12; i++) {
+    const leaf = document.createElement("span");
+    leaf.className = "veganit-leaf";
+    leaf.textContent = leaves[i % leaves.length];
+
+    leaf.style.left = Math.random() * 100 + "vw";
+    leaf.style.animationDuration = (7 + Math.random() * 8) + "s";
+    leaf.style.animationDelay = (-Math.random() * 12) + "s";
+    leaf.style.fontSize = (18 + Math.random() * 15) + "px";
+
+    area.appendChild(leaf);
+  }
+
+  /* Floating butterfly */
+  const butterfly = document.createElement("span");
+  butterfly.textContent = "🦋";
+  butterfly.className = "veganit-leaf flying-butterfly";
+  butterfly.style.left = "10vw";
+  butterfly.style.top = "25vh";
+  butterfly.style.animationDuration = "8s";
+  area.appendChild(butterfly);
+})();
+</script>
+</body>
+</html>
 </body>
 </html>
