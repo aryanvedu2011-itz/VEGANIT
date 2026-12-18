@@ -541,5 +541,30 @@ saveProducts();setupCategories();render();updateCart();
 </script>
 </body>
 </html>
+
+// Shake cart
+const cart = document.querySelector("#cartBtn");
+
+if (cart) {
+  cart.classList.remove("cart-shake");
+  void cart.offsetWidth;
+  cart.classList.add("cart-shake");
+}
+
+// Bounce cart
+cart?.classList.add("cart-bounce");
+
+setTimeout(() => {
+  cart?.classList.remove("cart-bounce");
+}, 600);
+
+// Pop cart count
+const count = document.querySelector("#cartCount");
+
+if (count) {
+  count.classList.remove("cart-count-pop");
+  void count.offsetWidth;
+  count.classList.add("cart-count-pop");
+}
 </body>
 </html>
