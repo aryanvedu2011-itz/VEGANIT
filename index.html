@@ -566,5 +566,34 @@ if (count) {
   void count.offsetWidth;
   count.classList.add("cart-count-pop");
 }
+
+<div id="veganit-nature-effects"></div>
+
+<script>
+(function () {
+  const area = document.getElementById("veganit-nature-effects");
+  if (!area) return;
+
+  const leaves = ["🍃", "🌿", "🍂"];
+
+  for (let i = 0; i < 12; i++) {
+    const leaf = document.createElement("span");
+    leaf.className = "veganit-leaf";
+    leaf.textContent = leaves[i % leaves.length];
+    leaf.style.left = Math.random() * 100 + "vw";
+    leaf.style.animationDuration = (7 + Math.random() * 8) + "s";
+    leaf.style.animationDelay = (-Math.random() * 12) + "s";
+    leaf.style.fontSize = "24px";
+    area.appendChild(leaf);
+  }
+
+  const butterfly = document.createElement("span");
+  butterfly.textContent = "🦋";
+  butterfly.className = "veganit-leaf flying-butterfly";
+  butterfly.style.left = "10vw";
+  butterfly.style.top = "25vh";
+  area.appendChild(butterfly);
+})();
+</script>
 </body>
 </html>
