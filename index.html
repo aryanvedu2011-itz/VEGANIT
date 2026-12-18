@@ -67,6 +67,210 @@ footer{text-align:center;background:#174d2d;color:white;padding:24px;margin-top:
 footer h2{padding:10px}
 @keyframes leafSpin{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg)}}
 @media(min-width:700px){.categories{grid-template-columns:repeat(4,1fr)}.products{grid-template-columns:repeat(4,1fr)}.hero{padding:55px 35px}.hero h1{font-size:38px}.welcome{min-height:340px}.welcome h1{font-size:42px}.recipe-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* =================================
+   VEGANIT NATURE ANIMATIONS
+================================= */
+
+.veganit-leaf {
+  position: fixed;
+  top: -50px;
+  z-index: 999;
+  pointer-events: none;
+  animation: leafFall linear infinite;
+}
+
+@keyframes leafFall {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.floating-leaf {
+  animation: leafFloat 4s ease-in-out infinite;
+}
+
+@keyframes leafFloat {
+  0%,100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-18px) rotate(15deg); }
+}
+
+.growing-vine {
+  transform-origin: bottom;
+  animation: vineGrow 3s ease-out forwards;
+}
+
+@keyframes vineGrow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.bloom-flower {
+  animation: flowerBloom 2s ease-out;
+}
+
+@keyframes flowerBloom {
+  0% { transform: scale(0) rotate(-90deg); }
+  70% { transform: scale(1.2) rotate(15deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.growing-sprout {
+  animation: sproutGrow 2s ease-out;
+}
+
+@keyframes sproutGrow {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.flying-butterfly {
+  animation: butterflyFly 8s ease-in-out infinite;
+}
+
+@keyframes butterflyFly {
+  0% { transform: translate(0,0) rotate(0); }
+  25% { transform: translate(60px,-35px) rotate(15deg); }
+  50% { transform: translate(120px,10px) rotate(-15deg); }
+  75% { transform: translate(60px,40px) rotate(10deg); }
+  100% { transform: translate(0,0) rotate(0); }
+}
+
+/* =================================
+   VEGANIT SHOPPING ANIMATIONS
+================================= */
+
+.cart-shake {
+  animation: cartShake .55s ease;
+}
+
+@keyframes cartShake {
+  0%,100% { transform: rotate(0); }
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(12deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(8deg); }
+}
+
+.cart-bounce {
+  animation: cartBounce .5s ease;
+}
+
+@keyframes cartBounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.flying-product {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  animation: productFly .8s ease-in forwards;
+}
+
+@keyframes productFly {
+  to {
+    transform: translate(250px,-300px) scale(.2);
+    opacity: 0;
+  }
+}
+
+.cart-count-pop {
+  animation: countPop .35s ease;
+}
+
+@keyframes countPop {
+  50% { transform: scale(1.6); }
+}
+
+.add-burst {
+  animation: burst .6s ease;
+}
+
+@keyframes burst {
+  50% { transform: scale(1.15); }
+}
+
+.shopping-bag-swing {
+  animation: bagSwing 1s ease-in-out infinite;
+}
+
+@keyframes bagSwing {
+  0%,100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.remove-product {
+  animation: removeProduct .35s ease forwards;
+}
+
+@keyframes removeProduct {
+  to {
+    opacity: 0;
+    transform: translateX(50px) scale(.8);
+  }
+}
+
+.checkout-celebration {
+  animation: checkoutPop 1s ease;
+}
+
+@keyframes checkoutPop {
+  0% { transform: scale(.5); opacity: 0; }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* =================================
+   PRODUCT & CATEGORY ANIMATIONS
+================================= */
+
+.floating-product {
+  animation: productFloat 3s ease-in-out infinite;
+}
+
+@keyframes productFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.category-icon {
+  display: inline-block;
+  animation: categoryBounce 2s ease-in-out infinite;
+}
+
+@keyframes categoryBounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .veganit-leaf,
+  .floating-leaf,
+  .growing-vine,
+  .bloom-flower,
+  .growing-sprout,
+  .flying-butterfly,
+  .cart-shake,
+  .cart-bounce,
+  .flying-product,
+  .cart-count-pop,
+  .add-burst,
+  .shopping-bag-swing,
+  .remove-product,
+  .checkout-celebration,
+  .floating-product,
+  .category-icon {
+    animation: none !important;
+  }
+}
 </style>
 </head>
 <body>
